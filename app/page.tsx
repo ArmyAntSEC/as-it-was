@@ -7,6 +7,7 @@ const KEY = "as-it-was:state";
 export default function Home() {
   const [log, setLog] = useState<string[]>([]);
   const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(0);
   const endRef = useRef<HTMLDivElement>(null);
   const queue = useRef<Promise<void>>(Promise.resolve());
 
@@ -16,6 +17,11 @@ export default function Home() {
   }
 
   async function runTurn(command: string) {
+    setBusy((b) => b + 1);
+    try { await doTurn(command); } finally { setBusy((b) => b - 1); }
+  }
+
+  async function doTurn(command: string) {
     const raw = localStorage.getItem(KEY);
     const state: GameState | null = raw ? JSON.parse(raw) : null;
     const res = await fetch("/api/turn", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ state, input: command }) });
@@ -25,13 +31,14 @@ export default function Home() {
   }
 
   useEffect(() => { send("look"); }, []);
-  useEffect(() => { endRef.current?.scrollIntoView(); }, [log]);
+  useEffect(() => { endRef.current?.scrollIntoView(); }, [log, busy]);
 
   return (
     <main style={{ maxWidth: 680, margin: "2rem auto", fontFamily: "monospace", padding: "0 1rem" }}>
       <h1>As It Was</h1>
       <div style={{ whiteSpace: "pre-wrap", minHeight: "50vh" }}>
         {log.map((l, i) => <p key={i}>{l}</p>)}
+        {busy > 0 && <p style={{ opacity: 0.6 }}>The world considers your words…</p>}
         <div ref={endRef} />
       </div>
       <form onSubmit={(e) => { e.preventDefault(); if (input.trim()) send(input); setInput(""); }}>

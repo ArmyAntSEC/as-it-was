@@ -1,86 +1,80 @@
-// Pure engine: (state, input) -> (state, output). No I/O, no framework.
-export const ENGINE_VERSION = 2;
+// Pure engine: (state, input, cast result) -> (state, output). No I/O, no framework.
+// Casting itself happens in lib/magic; the route passes the result in.
+import type { Cast, Scene } from "@/lib/magic";
+
+export const ENGINE_VERSION = 3;
 
 export type GameState = {
   version: number;
   turns: number;
   won: boolean;
-  /** Spells tried so far, so failures can escalate their flavor. */
-  tried: string[];
+  /** how much of the door has melted, 0..1 */
+  melted: number;
 };
 export type TurnResult = { state: GameState; output: string };
 
-const SPELLS: Record<string, string> = {
-  lumen: "a mote of pale light",
-  ignis: "a breath of fire",
-  ventus: "a gust of wind",
-  silentium: "a hush that swallows sound",
-};
+/** The GM's chance of a backfire per cast. */
+export const BACKFIRE_P = 0.05;
 
-const ALIASES: Record<string, string> = {
-  light: "lumen", fire: "ignis", flame: "ignis", warmth: "ignis", heat: "ignis",
-  wind: "ventus", air: "ventus", gust: "ventus", silence: "silentium", hush: "silentium",
+// The source is the ember; its true nature is hidden and only hinted at.
+export const SCENE: Scene = {
+  source: "the ember in the ice",
+  nature: "a hearth fire banked for the night and never stirred again",
+  parts: ["a hearth fire", "banked for the night", "never stirred again"],
+  visible: "A door of black ice, taller than a cathedral nave, with frost-ferns across "
+    + "its face. Deep inside the ice glows a single red ember. Behind the door "
+    + "something breathes, slow and cold.",
 };
 
 const INTRO = `The path ends at a door of black ice, taller than a cathedral nave. Frost-ferns creep across its face, and behind it something breathes, slow and cold, like a sleeper who has forgotten how to wake.
 
-Your spellbook hangs warm at your hip. Its four pages hold four words.
+You are a sympathist. Your magic is a likeness spoken aloud: name what a thing truly is, and it answers. Every spell takes the old form:
 
-(Try: look, examine door, read spellbook, cast <word>)`;
+    As <an image of what is true>, so <what you command>.
 
-const DESCRIBE = `The black-ice door towers over you, frost-ferns curling across its face. Each slow breath from beyond fogs the air and leaves a new rime on your sleeves.`;
+(Try: look, examine <thing>, help, or cast a spell such as "As ..., so open.")`;
+
+const DESCRIBE = `The black-ice door towers over you, frost-ferns curling across its face. Deep in the ice a red ember glows. Each slow breath from beyond fogs the air and leaves a new rime on your sleeves.`;
 
 const EXAMINE: Record<string, string> = {
-  door: `The ice is old: older than the mountain, maybe. Deep inside it, like a fly in amber, a tiny ember still glows red. It is the only warm thing here, and it is dying.`,
-  ice: `The ice is old: older than the mountain, maybe. Deep inside it, like a fly in amber, a tiny ember still glows red. It is the only warm thing here, and it is dying.`,
-  ember: `A spark, no bigger than a seed, trapped in the heart of the door. It pulses faintly, as if it remembers being a fire and wants to again.`,
+  door: `The ice is old: older than the mountain, maybe. Deep inside it, like a fly in amber, a tiny ember still glows red. It is the only warm thing here.`,
+  ember: `A coal no bigger than a seed, grey-skinned, red underneath, the way coals look when someone has heaped ash over them at bedtime to keep them till morning. Nobody came in the morning.`,
   ferns: `Frost-ferns, delicate as lace. They grow toward you, toward your breath. Toward heat.`,
-  frost: `Frost-ferns, delicate as lace. They grow toward you, toward your breath. Toward heat.`,
-  breath: `Cold, slow, patient. Whatever sleeps behind the door does not stir at noise or light. It is the cold itself that keeps it under.`,
-  spellbook: `Four pages, four words, written in your own hand:
-  LUMEN: a mote of pale light
-  IGNIS: a breath of fire
-  VENTUS: a gust of wind
-  SILENTIUM: a hush that swallows sound`,
-  book: "",
+  breath: `Cold, slow, patient, like someone asleep in a house where the fire went out long ago.`,
+  sleeper: `You cannot see it. You can only hear it breathe, slow and cold, beyond the door.`,
 };
-EXAMINE.book = EXAMINE.spellbook;
+EXAMINE.ice = EXAMINE.door;
+EXAMINE.coal = EXAMINE.ember;
+EXAMINE.frost = EXAMINE.ferns;
+EXAMINE.breathing = EXAMINE.breath;
 
-const FAILURES: Record<string, string[]> = {
-  lumen: [
-    `A mote of pale light blooms in your palm and drifts to the door. It sinks into the ice and lights it from within: a thousand frozen layers, and at the very center, a single red ember. The light fades. The door does not move.`,
-    `Light again. The ember flickers brighter, for a moment, as if it was glad to be seen. But seeing is not what it needs.`,
-  ],
-  ventus: [
-    `Wind howls from your fingertips and hurls itself at the door. Frost-ferns shatter into glitter, and the breathing beyond grows slower, colder. The ice thickens by a finger's width.`,
-    `More wind. More cold. The ember in the ice gutters and nearly goes out. You stop before it does.`,
-  ],
-  silentium: [
-    `A hush spreads from your lips. Even your heartbeat goes quiet. In the silence you hear only the slow, cold breathing beyond, utterly undisturbed. Silence was never its problem.`,
-    `The hush falls again, and the world holds its breath with you. The door does not care.`,
-  ],
-};
+const HELP = `Speak a spell in the form "As <image>, so <command>."
+Power comes from catching the true nature of what holds this place, and from the craft of your words: a living image that flows into the command. Naming things plainly gives nothing.
+Every spell has a side effect, and sometimes magic bites back.
+Other commands: look, examine <thing>, restart.`;
 
-const VICTORY = `You speak the word: IGNIS.
-
-A breath of fire leaves your lips, not a blaze but a warm gold thread, and it finds the ember in the ice as if it had been looking for it all along. The ember drinks it in. It swells: red, then orange, then a white so bright you look away.
-
-The door does not shatter. It weeps. Meltwater runs in silver ropes down its face, the frost-ferns wilt into dew, and the slow cold breathing behind it catches, stutters, and becomes a yawn.
+const VICTORY = `The door does not shatter. It weeps. Meltwater runs in silver ropes down its face, the frost-ferns wilt into dew, and the slow cold breathing behind it catches, stutters, and becomes a yawn.
 
 Where the door stood there is only an archway, steaming in the morning air. Beyond it, something vast and warm and newly awake turns its head toward you and smiles.
 
 THE END. (Type "restart" to play again.)`;
 
+const BACKFIRES = ["", "The magic bites back.", "The magic bites back, hard.", "The magic tears loose."];
+
 export function newGame(): GameState {
-  return { version: ENGINE_VERSION, turns: 0, won: false, tried: [] };
+  return { version: ENGINE_VERSION, turns: 0, won: false, melted: 0 };
 }
 
-function resolveSpell(word: string | undefined): string | undefined {
-  if (!word) return undefined;
-  return SPELLS[word] ? word : ALIASES[word];
+/** How the door answers a cast of power 0..4. */
+function answer(effect: number): string {
+  if (effect <= 0) return "The words fall on the ice and lie there. Nothing in the door answers.";
+  if (effect < 1) return "The ember stirs, a faint pulse of red, and a thin film of water beads on the ice.";
+  if (effect < 2) return "The ember brightens. Water runs in threads down the door, and the frost-ferns sag.";
+  if (effect < 3) return "The ember flares orange. Whole sheets of ice slump and slide, hissing, to the floor.";
+  return "The ember roars white. The door groans from top to bottom as the ice gives way.";
 }
 
-export function turn(input: GameState | null, command: string): TurnResult {
+export function turn(input: GameState | null, command: string, cast?: Cast): TurnResult {
   const fresh = !input || input.version !== ENGINE_VERSION;
   const s: GameState = fresh ? newGame() : structuredClone(input);
   const words = command.trim().toLowerCase().replace(/[^a-z\s]/g, "").split(/\s+/).filter(Boolean);
@@ -92,35 +86,34 @@ export function turn(input: GameState | null, command: string): TurnResult {
 
   s.turns++;
 
-  if (!verb || verb === "look" || verb === "l") {
+  if (cast) {
+    // Effect melts the door; a backfire freezes some of it back.
+    s.melted = Math.min(1, Math.max(0, s.melted + cast.effect / 4 - 0.15 * cast.backfire));
+    const lines = [
+      answer(cast.effect),
+      ...(cast.backfire ? [BACKFIRES[Math.min(cast.backfire, 3)]] : []),
+      cast.sideEffect,
+      `[power ${cast.effect.toFixed(2)} of 4 · nature ${cast.nature.toFixed(2)} · craft ${cast.craft.toFixed(2)} · door melted ${Math.round(s.melted * 100)}%]`,
+    ];
+    if (s.melted >= 1) {
+      s.won = true;
+      lines.push("", VICTORY);
+    }
+    return { state: s, output: lines.join("\n\n") };
+  }
+
+  if (!verb || ((verb === "look" || verb === "l") && !noun)) {
     return { state: s, output: s.won ? "The archway steams gently in the morning air. Something warm hums beyond it." : DESCRIBE };
   }
-  if (verb === "help" || verb === "hint") {
-    const hint = s.tried.length >= 2 ? " The ember in the door looks like it wants something." : "";
-    return { state: s, output: `Try: look, examine <thing>, read spellbook, cast <word>.${hint}` };
-  }
-  if (verb === "examine" || verb === "x" || verb === "inspect" || verb === "read") {
+  if (verb === "help" || verb === "hint") return { state: s, output: HELP };
+  if (verb === "examine" || verb === "x" || verb === "inspect" || verb === "look" || verb === "l") {
     if (!noun) return { state: s, output: "Examine what?" };
     return { state: s, output: EXAMINE[noun] ?? `You see nothing special about the ${noun}.` };
   }
-
-  // "cast ignis", "say ignis", or just "ignis".
-  const spell = ["cast", "say", "speak", "use"].includes(verb) ? resolveSpell(noun) : resolveSpell(verb);
-  if (["cast", "say", "speak"].includes(verb) && !spell) {
-    return { state: s, output: noun ? `You shape the word "${noun}", but no magic answers. Your spellbook holds only four words.` : "Cast what?" };
+  if (["cast", "say", "speak"].includes(verb)) {
+    return { state: s, output: `A spell must take the old form: "As <image>, so <command>."` };
   }
-  if (spell === "ignis") {
-    s.won = true;
-    return { state: s, output: VICTORY };
-  }
-  if (spell) {
-    const n = s.tried.filter((t) => t === spell).length;
-    s.tried.push(spell);
-    const lines = FAILURES[spell];
-    return { state: s, output: lines[Math.min(n, lines.length - 1)] };
-  }
-
-  if (["open", "push", "pull", "break", "hit", "kick", "climb"].includes(verb)) {
+  if (["open", "push", "pull", "break", "hit", "kick", "climb", "melt"].includes(verb)) {
     return { state: s, output: `You set your hands against the ice. The cold bites to the bone and the door does not so much as creak. This is not a lock to be forced.` };
   }
   return { state: s, output: `That does nothing. The door breathes on. (Type "help" for ideas.)` };

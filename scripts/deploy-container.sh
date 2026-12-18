@@ -15,6 +15,10 @@ until [ "$(scw "$API/namespaces/$NS" | jq -r .status)" = ready ]; do sleep 5; do
 
 CT=$(scw "$API/containers?namespace_id=$NS&name=$NAME" | jq -r '.containers[0].id // empty')
 BODY="{\"registry_image\":\"$IMAGE\",\"port\":8080,\"min_scale\":0,\"max_scale\":2,\"memory_limit\":512,\"cpu_limit\":280,\"privacy\":\"public\",\"http_option\":\"redirected\"}"
+# The game's LLM key, passed as a secret env var when the GitHub secret is set.
+if [ -n "${SCALEWAY_API_KEY:-}" ]; then
+  BODY=$(jq -c --arg k "$SCALEWAY_API_KEY" '. + {secret_environment_variables:[{key:"SCALEWAY_API_KEY",value:$k}]}' <<<"$BODY")
+fi
 if [ -z "$CT" ]; then
   CT=$(scw -XPOST "$API/containers" -d "$(jq -c ". + {name:\"$NAME\",namespace_id:\"$NS\"}" <<<"$BODY")" | jq -r .id)
   scw -XPOST "$API/containers/$CT/deploy" -d '{}' >/dev/null
