@@ -17,10 +17,12 @@ CT=$(scw "$API/containers?namespace_id=$NS&name=$NAME" | jq -r '.containers[0].i
 BODY="{\"registry_image\":\"$IMAGE\",\"port\":8080,\"min_scale\":0,\"max_scale\":2,\"memory_limit\":512,\"cpu_limit\":280,\"privacy\":\"public\",\"http_option\":\"redirected\"}"
 if [ -z "$CT" ]; then
   CT=$(scw -XPOST "$API/containers" -d "$(jq -c ". + {name:\"$NAME\",namespace_id:\"$NS\"}" <<<"$BODY")" | jq -r .id)
+  scw -XPOST "$API/containers/$CT/deploy" -d '{}' >/dev/null
 else
+  # PATCH on a deployed container triggers the redeploy itself; a separate /deploy returns 409.
   scw -XPATCH "$API/containers/$CT" -d "$BODY" >/dev/null
 fi
-scw -XPOST "$API/containers/$CT/deploy" -d '{}' >/dev/null
+sleep 5
 
 for _ in $(seq 60); do
   read -r STATUS DOMAIN < <(scw "$API/containers/$CT" | jq -r '"\(.status) \(.domain_name)"')
