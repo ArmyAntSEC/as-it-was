@@ -8,8 +8,14 @@ export default function Home() {
   const [log, setLog] = useState<string[]>([]);
   const [input, setInput] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
+  const queue = useRef<Promise<void>>(Promise.resolve());
 
-  async function send(command: string) {
+  // Serialize turns: each one must read the state the previous turn wrote.
+  function send(command: string) {
+    queue.current = queue.current.then(() => runTurn(command)).catch(console.error);
+  }
+
+  async function runTurn(command: string) {
     const raw = localStorage.getItem(KEY);
     const state: GameState | null = raw ? JSON.parse(raw) : null;
     const res = await fetch("/api/turn", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ state, input: command }) });
