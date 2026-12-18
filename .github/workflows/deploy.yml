@@ -1,0 +1,35 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main, claude/nextjs-scaffold]
+  workflow_dispatch:
+
+env:
+  REGISTRY: rg.fr-par.scw.cloud
+  IMAGE: rg.fr-par.scw.cloud/as-it-was/app
+  SCW_PROJECT_ID: 3f3d6a72-ce54-49f6-a259-2e26a3e60e1a
+
+concurrency: deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: nologin
+          password: ${{ secrets.SCW_SECRET_KEY }}
+      - uses: docker/build-push-action@v6
+        with:
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+      - name: Deploy container
+        env:
+          SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
+          IMAGE: ${{ env.IMAGE }}:${{ github.sha }}
+        run: |
+          URL=$(scripts/deploy-container.sh)
+          echo "Deployed: $URL" | tee -a "$GITHUB_STEP_SUMMARY"
