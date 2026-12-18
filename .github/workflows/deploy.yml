@@ -29,7 +29,7 @@ jobs:
       - name: Deploy container
         env:
           SCW_SECRET_KEY: ${{ secrets.SCW_SECRET_KEY }}
-          SCALEWAY_API_KEY: ${{ secrets.SCALEWAY_API_KEY }}
+          SCALEWAY_API_KEY: ${{ secrets.SCALEWAY_API_KEY || secrets.SCW_SECRET_KEY }}
           IMAGE: ${{ env.IMAGE }}:${{ github.sha }}
         run: |
           URL=$(scripts/deploy-container.sh)
