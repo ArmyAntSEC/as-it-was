@@ -19,7 +19,7 @@ export default function Home() {
   }
 
   useEffect(() => { send("look"); }, []);
-  useEffect(() => endRef.current?.scrollIntoView(), [log]);
+  useEffect(() => { endRef.current?.scrollIntoView(); }, [log]);
 
   return (
     <main style={{ maxWidth: 680, margin: "2rem auto", fontFamily: "monospace", padding: "0 1rem" }}>
