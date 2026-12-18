@@ -2,7 +2,7 @@
 // Casting itself happens in lib/magic; the route passes the result in.
 import type { Cast, Scene } from "@/lib/magic";
 
-export const ENGINE_VERSION = 3;
+export const ENGINE_VERSION = 5;
 
 export type GameState = {
   version: number;
@@ -16,46 +16,54 @@ export type TurnResult = { state: GameState; output: string };
 /** The GM's chance of a backfire per cast. */
 export const BACKFIRE_P = 0.05;
 
-// The source is the ember; its true nature is hidden and only hinted at.
+// The source is a small ordinary thing with a story in it: the kettle by the door.
+// Its true nature is hidden and only hinted at.
 export const SCENE: Scene = {
-  source: "the ember in the ice",
-  nature: "a hearth fire banked for the night and never stirred again",
-  parts: ["a hearth fire", "banked for the night", "never stirred again"],
-  visible: "A door of black ice, taller than a cathedral nave, with frost-ferns across "
-    + "its face. Deep inside the ice glows a single red ember. Behind the door "
-    + "something breathes, slow and cold.",
+  source: "the kettle",
+  nature: "a kettle set on for a guest who never arrived",
+  parts: ["a kettle", "set on for a guest", "who never arrived"],
+  visible: "A hermit's hut sealed behind a door of black ice. On a shelf cut into the ice "
+    + "beside it: a soot-blackened kettle frozen solid, two cups, and a plate under a "
+    + "folded cloth.",
 };
 
-const INTRO = `The path ends at a door of black ice, taller than a cathedral nave. Frost-ferns creep across its face, and behind it something breathes, slow and cold, like a sleeper who has forgotten how to wake.
+const SCENE_TEXT = `The path ends at a hermit's hut, or what was one. A door of black ice has grown over the doorway, thick as a man is tall, and the windows are blind with frost.
+
+Beside the door, a shelf has been cut into the ice. On it stand a soot-blackened kettle, frozen solid, two cups, and a plate under a folded cloth.`;
+
+const INTRO = `${SCENE_TEXT}
 
 You are a sympathist. Your magic is a likeness spoken aloud: name what a thing truly is, and it answers. Every spell takes the old form:
 
-    As <an image of what is true>, so <what you command>.
+As <an image of what is true>, so <what you command>.
 
 (Try: look, examine <thing>, help, or cast a spell such as "As ..., so open.")`;
 
-const DESCRIBE = `The black-ice door towers over you, frost-ferns curling across its face. Deep in the ice a red ember glows. Each slow breath from beyond fogs the air and leaves a new rime on your sleeves.`;
+const DESCRIBE = SCENE_TEXT;
 
 const EXAMINE: Record<string, string> = {
-  door: `The ice is old: older than the mountain, maybe. Deep inside it, like a fly in amber, a tiny ember still glows red. It is the only warm thing here.`,
-  ember: `A coal no bigger than a seed, grey-skinned, red underneath, the way coals look when someone has heaped ash over them at bedtime to keep them till morning. Nobody came in the morning.`,
-  ferns: `Frost-ferns, delicate as lace. They grow toward you, toward your breath. Toward heat.`,
-  breath: `Cold, slow, patient, like someone asleep in a house where the fire went out long ago.`,
-  sleeper: `You cannot see it. You can only hear it breathe, slow and cold, beyond the door.`,
+  door: `Black ice, old and hard. It has grown over the doorway the way frost grows over a window nobody wipes. It will not be forced.`,
+  kettle: `An iron kettle, its bottom thick with soot: it sat on a fire for a long time. It is full to the brim, and the water froze where it stood. The lid is tilted, as if someone lifted it to check whether it was boiling yet.`,
+  cups: `Two cups, the good ones, with painted rims. One stands by the kettle. The other has been set apart, its handle turned toward the path, ready for a hand coming in from the cold.`,
+  plate: `Under the cloth: honey cakes, laid out in a careful ring. None is missing. Frost has furred them white.`,
+  cloth: `A linen cloth, folded neatly, embroidered in one corner with the word WELCOME.`,
+  path: `The path runs down the mountain, the way you came. The snow on it is smooth. Before your own tracks, nobody had walked up it in a long time.`,
+  shelf: `Cut into the ice by hand, carefully, at just the height to set a kettle down while opening the door.`,
 };
 EXAMINE.ice = EXAMINE.door;
-EXAMINE.coal = EXAMINE.ember;
-EXAMINE.frost = EXAMINE.ferns;
-EXAMINE.breathing = EXAMINE.breath;
+EXAMINE.cup = EXAMINE.cups;
+EXAMINE.cakes = EXAMINE.cake = EXAMINE.plate;
+EXAMINE.tracks = EXAMINE.snow = EXAMINE.path;
+EXAMINE.hut = EXAMINE.windows = `Through the frost on the windows you can just make out a chair pulled close to a cold hearth, facing the door.`;
 
 const HELP = `Speak a spell in the form "As <image>, so <command>."
 Power comes from catching the true nature of what holds this place, and from the craft of your words: a living image that flows into the command. Naming things plainly gives nothing.
 Every spell has a side effect, and sometimes magic bites back.
 Other commands: look, examine <thing>, restart.`;
 
-const VICTORY = `The door does not shatter. It weeps. Meltwater runs in silver ropes down its face, the frost-ferns wilt into dew, and the slow cold breathing behind it catches, stutters, and becomes a yawn.
+const VICTORY = `The kettle begins to sing: thin at first, then full and shrill, the way a kettle sings when the guest is at the gate. Steam pours from its spout and rolls over the door, and the black ice softens, sags, and runs away down the path in a hundred bright streams.
 
-Where the door stood there is only an archway, steaming in the morning air. Beyond it, something vast and warm and newly awake turns its head toward you and smiles.
+The doorway stands open. Inside, by the cold hearth, a chair faces the door. On the table, a letter in a careful hand: "Come whenever you can. I will keep the kettle on."
 
 THE END. (Type "restart" to play again.)`;
 
@@ -67,11 +75,11 @@ export function newGame(): GameState {
 
 /** How the door answers a cast of power 0..4. */
 function answer(effect: number): string {
-  if (effect <= 0) return "The words fall on the ice and lie there. Nothing in the door answers.";
-  if (effect < 1) return "The ember stirs, a faint pulse of red, and a thin film of water beads on the ice.";
-  if (effect < 2) return "The ember brightens. Water runs in threads down the door, and the frost-ferns sag.";
-  if (effect < 3) return "The ember flares orange. Whole sheets of ice slump and slide, hissing, to the floor.";
-  return "The ember roars white. The door groans from top to bottom as the ice gives way.";
+  if (effect <= 0) return "The words fall on the ice and lie there. The kettle stays cold.";
+  if (effect < 1) return "A crack runs through the ice in the kettle. A bead of water forms on the door.";
+  if (effect < 2) return "The kettle ticks as it warms. Water runs in threads down the door.";
+  if (effect < 3) return "The kettle hisses, steam curling from its spout. Whole sheets of ice slump from the door.";
+  return "The kettle roars to a boil. The door groans from top to bottom as the ice gives way.";
 }
 
 export function turn(input: GameState | null, command: string, cast?: Cast): TurnResult {
@@ -82,7 +90,7 @@ export function turn(input: GameState | null, command: string, cast?: Cast): Tur
   const noun = rest.filter((w) => !["the", "at", "a", "my", "on", "to"].includes(w))[0];
 
   if (fresh || verb === "restart") return { state: newGame(), output: INTRO };
-  if (s.won && verb !== "look") return { state: s, output: `The archway stands open and warm. Your work here is done. (Type "restart" to play again.)` };
+  if (s.won && verb !== "look") return { state: s, output: `The doorway stands open. Your work here is done. (Type "restart" to play again.)` };
 
   s.turns++;
 
@@ -103,7 +111,7 @@ export function turn(input: GameState | null, command: string, cast?: Cast): Tur
   }
 
   if (!verb || ((verb === "look" || verb === "l") && !noun)) {
-    return { state: s, output: s.won ? "The archway steams gently in the morning air. Something warm hums beyond it." : DESCRIBE };
+    return { state: s, output: s.won ? "The doorway stands open. Inside, a chair faces the door, and a letter waits on the table." : DESCRIBE };
   }
   if (verb === "help" || verb === "hint") return { state: s, output: HELP };
   if (verb === "examine" || verb === "x" || verb === "inspect" || verb === "look" || verb === "l") {
@@ -116,5 +124,5 @@ export function turn(input: GameState | null, command: string, cast?: Cast): Tur
   if (["open", "push", "pull", "break", "hit", "kick", "climb", "melt"].includes(verb)) {
     return { state: s, output: `You set your hands against the ice. The cold bites to the bone and the door does not so much as creak. This is not a lock to be forced.` };
   }
-  return { state: s, output: `That does nothing. The door breathes on. (Type "help" for ideas.)` };
+  return { state: s, output: `That does nothing. The ice holds. (Type "help" for ideas.)` };
 }

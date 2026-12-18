@@ -40,3 +40,80 @@ a {
     color-scheme: dark;
   }
 }
+
+/* ---------- the game: one column, full height, works on a phone ---------- */
+.game {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 680px;
+  margin: 0 auto;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.game header {
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  border-bottom: 1px solid color-mix(in srgb, var(--foreground) 15%, transparent);
+}
+.game .log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.game .log p { margin-bottom: 1rem; }
+.game .log p.you {
+  font-style: italic;
+  opacity: 0.75;
+  padding-left: 0.75rem;
+  border-left: 2px solid currentColor;
+}
+.game .log p.busy { opacity: 0.5; font-style: italic; }
+.game .quick {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.4rem 0.75rem 0;
+  overflow-x: auto;
+}
+.game .quick button {
+  flex: none;
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent);
+  background: transparent;
+  color: inherit;
+}
+.game form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+}
+.game textarea {
+  flex: 1;
+  font: inherit;
+  font-size: 16px; /* 16px or more: iOS does not zoom on focus */
+  padding: 0.5rem 0.6rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--foreground) 30%, transparent);
+  background: transparent;
+  color: inherit;
+  resize: none;
+}
+.game form button {
+  font: inherit;
+  font-size: 16px;
+  padding: 0 1rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--foreground);
+  color: var(--background);
+}
+.game form button:disabled { opacity: 0.35; }

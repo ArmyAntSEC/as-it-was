@@ -33,16 +33,32 @@ export default function Home() {
   useEffect(() => { send("look"); }, []);
   useEffect(() => { endRef.current?.scrollIntoView(); }, [log, busy]);
 
+  function submit() {
+    if (input.trim()) send(input.trim());
+    setInput("");
+  }
+
   return (
-    <main style={{ maxWidth: 680, margin: "2rem auto", fontFamily: "monospace", padding: "0 1rem" }}>
-      <h1>As It Was</h1>
-      <div style={{ whiteSpace: "pre-wrap", minHeight: "50vh" }}>
-        {log.map((l, i) => <p key={i}>{l}</p>)}
-        {busy > 0 && <p style={{ opacity: 0.6 }}>The world considers your words…</p>}
+    <main className="game">
+      <header>As It Was</header>
+      <div className="log">
+        {log.map((l, i) => <p key={i} className={l.startsWith("> ") ? "you" : undefined}>{l.startsWith("> ") ? l.slice(2) : l}</p>)}
+        {busy > 0 && <p className="busy">The world considers your words…</p>}
         <div ref={endRef} />
       </div>
-      <form onSubmit={(e) => { e.preventDefault(); if (input.trim()) send(input); setInput(""); }}>
-        <input autoFocus value={input} onChange={(e) => setInput(e.target.value)} style={{ width: "100%", font: "inherit", padding: 8 }} placeholder="What do you do?" />
+      <div className="quick">
+        {["look", "help", "examine door", "restart"].map((c) => <button key={c} type="button" onClick={() => send(c)}>{c}</button>)}
+      </div>
+      <form onSubmit={(e) => { e.preventDefault(); submit(); }}>
+        <textarea
+          value={input}
+          rows={2}
+          enterKeyHint="send"
+          placeholder="As …, so …"
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); submit(); } }}
+        />
+        <button type="submit" disabled={!input.trim()}>Send</button>
       </form>
     </main>
   );
