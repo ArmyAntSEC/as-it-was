@@ -2,7 +2,7 @@
 import { useState } from "react";
 
 /** One spell box. Each cast stands alone; results are listed below. */
-export default function Spell() {
+export default function Spell({ scene }: { scene: string }) {
   const [spell, setSpell] = useState("");
   const [busy, setBusy] = useState(false);
   const [results, setResults] = useState<{ spell: string; output: string }[]>([]);
@@ -12,7 +12,7 @@ export default function Spell() {
     if (!s || busy) return;
     setBusy(true);
     try {
-      const res = await fetch("/api/turn", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ spell: s }) });
+      const res = await fetch("/api/turn", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ spell: s, scene }) });
       const { output } = await res.json();
       setResults((r) => [{ spell: s, output }, ...r]);
       setSpell("");
