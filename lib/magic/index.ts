@@ -183,7 +183,6 @@ Result: ${meaning}.
 Write one or two sentences describing exactly that, happening directly to what the command names.
 Rules:
 - The magic itself does it. Do not use any object as a tool or as a source of heat or force.
-- Do not mention ${scene.source}.
 - Follow the command's own verb: if it says melt, it melts; if it says shatter, it shatters.
 - Plain, concrete description. No explanation, no "as if".
 Reply with the description only.`;
@@ -199,17 +198,21 @@ const SIZES = [
   "really, really catastrophic (spreads beyond the scene, permanent, felt by the whole area)",
 ];
 
+// Side effect: an echo of the missed part. Perceptual only (light, shadow,
+// sound, temperature, smell); a backfire makes the echo solid and harmful.
 export async function narrate(scene: Scene, part: string, level: number): Promise<string> {
-  const harm = level === 0 ? "harmless, but uncanny" :
-    `really harmful to the wizard or the people around them (${SIZES[Math.min(level, 3)]})`;
-  const prompt = `In a fantasy game, a spell has a side effect: the idea "${part}" leaks out into the world.
+  const kind = level === 0
+    ? `harmless and purely perceptual: only light, shadow, sound, temperature or smell.
+Nothing appears, moves or changes shape, and nobody's body is affected.`
+    : `a backfire: the echo turns solid and harmful (${SIZES[Math.min(level, 3)]}).
+It must hurt through the echo itself, not through generic destruction.`;
+  const prompt = `In a fantasy game, a spell has a side effect: an echo of the idea "${part}" passes through the world around the wizard.
 
-Write ONE sentence describing what happens to the wizard or around them: a ${harm} physical event
-in which the idea "${part}" shows itself, so that an attentive player might guess it.
+Write ONE sentence describing it. The echo is ${kind}
+An attentive player should be able to guess the idea "${part}" from it.
 Rules:
-- Show it through things, sounds, people or the wizard's body; never state it.
-- Do not use the words "${part}", nor "as if", nor any explanation of what it means.
-- Do not mention ${scene.source}, kettles, steam, tea, ice, doors, or whether the spell worked.
+- Show it; never state or explain it. Do not use the words "${part}", nor "as if", "like", or "as though".
+- Do not mention ${scene.source}, the obstacle, or whether the spell worked.
 Reply with the sentence only.`;
   return (await chat(prompt, 0.7, 100)).replace(/^"|"$/g, "");
 }
