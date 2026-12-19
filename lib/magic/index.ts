@@ -106,23 +106,27 @@ async function natureAndMissed(invocation: string, scene: Scene) {
 // Rungs 0-4 all score craft 0: word lists, plain statements, grand or pretty
 // phrases ending in a vague command. Rung 4 is a word list with a precise command,
 // so lists cannot climb past the mediocre line on their command alone.
+// Rung 4 is a plain, literal statement of a thing's history with a precise command:
+// stating the truth flatly is not yet craft. Craft starts with an image.
 const LADDER = [
   "As fear, terror, dread, panic, so open",
   "As it is, so let it be",
   "As almighty forces rule all things, so grant my wish",
-  "As the moon shines on the silver sea of dreams, so let it be done",
   "As iron, fire, oath and stone, so break this chain",
+  "As this gate was hung by a farmer's son and never oiled since, so open the gate",
   "As the sun lies warm on the garden wall, so warm this cold room",
   "As an old dog turns three times before it lies down, so turn, stiff lock, and lie open",
   "As rust eats the lock the way regret eats a promise, so eat, rust, and let this lock fall",
 ];
 const MEDIOCRE = 5; // the bottom rungs all count as craft 0
 const COMPARE = (a: string, b: string) => `Two short magic spells from a game, each in the form "As <image>, so <command>".
-Which shows more craft? Craft is: concrete imagery and real metaphor in the first part,
-and a command that says precisely what should happen and grows out of that image.
+Which shows more craft? Judge the whole spell:
+- Most of all, the image: concrete imagery and real metaphor, seeing one thing as another.
+- Then the command: it should say precisely what should happen and fit the image.
+  A plain, direct command after a strong image is fine and costs nothing.
+  Ornament in the command adds nothing by itself; a vague command ("so let it be", "so grant my wish") costs craft.
 Lists of words, plain statements and grand phrases show little craft, however emotional.
-A pretty image that ends in a vague command ("so let it be", "so grant my wish") shows less craft
-than a plainer image whose command is precise.
+A flat, literal statement of facts is not an image and shows little craft, however accurate.
 A: "${a}"
 B: "${b}"
 Answer with the letter only.`;
