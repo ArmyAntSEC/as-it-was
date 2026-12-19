@@ -1,11 +1,12 @@
 // The As It Was magic system. Server-only: calls Scaleway Generative APIs.
 //
 // Spell:   "As <image>, so <plain command>."
-// Effect:  4 x nature x craft  (0..4)
+// Effect:  4 x nature x craft x aim  (0..4)
 //   nature: embedding rank of the scene's true nature among a pool of other
 //           natures, for the "As" part. Ranked above half the pool = 0, top = 1.
 //   craft:  the whole spell placed on a ladder of example spells by pairwise
 //           LLM comparison (asked in both orders; disagreement = tie).
+//   aim:    how closely the plain command matches the GM intent (0..1).
 // Side effect: the part of the true nature the spell matched worst, narrated.
 // Backfire:    chance p, catastrophic p^2, really catastrophic p^3, ...
 import POOL from "./nature-pool.json";
@@ -15,6 +16,8 @@ const EMB = "qwen3-embedding-8b";
 const LLM = "qwen3-235b-a22b-instruct-2507";
 
 export type Scene = {
+  /** what would resolve the obstacle, as one plain command; the spell's command is compared to it */
+  intent: string;
   source: string;
   nature: string;
   parts: [string, string, string];
@@ -24,6 +27,8 @@ export type Cast = {
   effect: number;
   nature: number;
   craft: number;
+  /** how closely the plain command matches what resolves the obstacle, 0..1 */
+  aim: number;
   command: string;
   missed: string;
   backfire: number;
@@ -91,21 +96,26 @@ async function natureAndMissed(invocation: string, scene: Scene) {
 }
 
 // ---------- craft: ladder placement ----------
+// Low to high. No kettles, guests or hearths, so the ladder never hints at a scene.
+// Rungs 0-4 all score craft 0: word lists, plain statements, grand or pretty
+// phrases ending in a vague command.
 const LADDER = [
   "As fear, terror, dread, panic, so open",
-  "As it is, so close the window",
+  "As it is, so let it be",
   "As almighty forces rule all things, so grant my wish",
   "As I am tired, so let me sleep",
-  "As the sun is warm and the birds are singing, so open the gate",
-  "As the kettle sings and the dog sighs by the fire, so let the door open",
-  "As the moon leans on the roof like a tired old cat, so lean, old door, and let us in",
+  "As the moon shines on the silver sea of dreams, so let it be done",
+  "As the sun lies warm on the garden wall, so warm this cold room",
+  "As an old dog turns three times before it lies down, so turn, stiff lock, and lie open",
   "As rust eats the lock the way regret eats a promise, so eat, rust, and let this lock fall",
 ];
 const MEDIOCRE = 5; // the bottom rungs all count as craft 0
 const COMPARE = (a: string, b: string) => `Two short magic spells from a game, each in the form "As <image>, so <command>".
-Which shows more craft: concrete imagery and metaphor in the first part, and an
-image that flows naturally into the command? Lists of words, plain statements and
-grand phrases without images show little craft, however emotional.
+Which shows more craft? Craft is: concrete imagery and real metaphor in the first part,
+and a command that says precisely what should happen and grows out of that image.
+Lists of words, plain statements and grand phrases show little craft, however emotional.
+A pretty image that ends in a vague command ("so let it be", "so grant my wish") shows less craft
+than a plainer image whose command is precise.
 A: "${a}"
 B: "${b}"
 Answer with the letter only.`;
@@ -129,6 +139,20 @@ async function craftScore(spell: string): Promise<number> {
   pos ??= lo / LADDER.length;
   const floor = (MEDIOCRE - 0.5) / LADDER.length;
   return Math.max(0, (pos - floor) / (1 - floor));
+}
+
+// ---------- aim: the plain command against the GM's intent ----------
+// Only the "so" part is judged, never the poetry. Embedding similarity to one
+// plain sentence of what would resolve the obstacle, mapped smoothly:
+// AIM_LOW or less = 0, AIM_HIGH or more = 1. (An LLM judge was tried and was
+// inconsistent: it argued about literal wording.)
+const AIM_LOW = 0.7, AIM_HIGH = 0.85;
+
+async function aimScore(intent: string, command: string): Promise<number> {
+  if (!command) return 0;
+  const [a, b] = await embed([intent, command]);
+  const x = (dot(a, b) - AIM_LOW) / (AIM_HIGH - AIM_LOW);
+  return Math.round(Math.min(1, Math.max(0, x)) * 100) / 100;
 }
 
 // ---------- side effect ----------
@@ -164,16 +188,18 @@ export function backfire(p: number, random = Math.random): number {
 export async function cast(scene: Scene, spell: string, p = 0.05): Promise<Cast> {
   const { invocation, command } = split(spell);
   const level = backfire(p);
-  const [{ nature, missed }, craft] = await Promise.all([
+  const [{ nature, missed }, craft, aim] = await Promise.all([
     natureAndMissed(invocation || spell, scene),
     craftScore(spell),
+    aimScore(scene.intent, command),
   ]);
   const n = invocation ? nature : 0;
   const sideEffect = await narrate(scene, scene.parts[missed], level, command);
   return {
-    effect: Math.round(4 * n * craft * 100) / 100,
+    effect: Math.round(4 * n * craft * aim * 100) / 100,
     nature: Math.round(n * 100) / 100,
     craft: Math.round(craft * 100) / 100,
+    aim,
     command,
     missed: `${NAMES[missed]} (${scene.parts[missed]})`,
     backfire: level,

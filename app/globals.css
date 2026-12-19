@@ -75,6 +75,7 @@ a {
   border-left: 2px solid currentColor;
 }
 .game .log p.busy { opacity: 0.5; font-style: italic; }
+.game .log form { padding: 0 0 1rem; }
 .game .quick {
   display: flex;
   gap: 0.4rem;
