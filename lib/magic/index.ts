@@ -164,16 +164,18 @@ const SIZES = [
   "really, really catastrophic (spreads beyond the scene, permanent, felt by the whole area)",
 ];
 
-async function narrate(scene: Scene, part: string, level: number, command: string): Promise<string> {
-  const extra = level === 0 ? "" :
-    `This is a backfire: the harm must grow directly out of "${part}", not generic destruction. `;
-  const prompt = `A spell was cast in a fantasy game.
-Scene: ${scene.visible}
-The command: ${command}
-The command happens. But a hidden truth of ${scene.source} leaks into the result: ${part}.
-Write ONE sentence describing a ${SIZES[Math.min(level, 3)]} side effect in which "${part}" shows itself
-in the physical world. Show it, never name it; do not use the words "${part}".
-${extra}Reply with the sentence only.`;
+export async function narrate(scene: Scene, part: string, level: number): Promise<string> {
+  const harm = level === 0 ? "harmless, but uncanny" :
+    `really harmful to the wizard or the people around them (${SIZES[Math.min(level, 3)]})`;
+  const prompt = `In a fantasy game, a spell has a side effect: the idea "${part}" leaks out into the world.
+
+Write ONE sentence describing what happens to the wizard or around them: a ${harm} physical event
+in which the idea "${part}" shows itself, so that an attentive player might guess it.
+Rules:
+- Show it through things, sounds, people or the wizard's body; never state it.
+- Do not use the words "${part}", nor "as if", nor any explanation of what it means.
+- Do not mention ${scene.source}, kettles, steam, tea, ice, doors, or whether the spell worked.
+Reply with the sentence only.`;
   return (await chat(prompt, 0.7, 100)).replace(/^"|"$/g, "");
 }
 
@@ -194,7 +196,7 @@ export async function cast(scene: Scene, spell: string, p = 0.05): Promise<Cast>
     aimScore(scene.intent, command),
   ]);
   const n = invocation ? nature : 0;
-  const sideEffect = await narrate(scene, scene.parts[missed], level, command);
+  const sideEffect = await narrate(scene, scene.parts[missed], level);
   return {
     effect: Math.round(4 * n * craft * aim * 100) / 100,
     nature: Math.round(n * 100) / 100,
