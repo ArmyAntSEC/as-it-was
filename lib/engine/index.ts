@@ -8,6 +8,7 @@ export const BACKFIRE_P = 0.05;
 // The source is a small ordinary thing with a story in it: the kettle by the doorway.
 // Its true nature is hidden; the scenario text only hints at it.
 export const SCENE: Scene = {
+  obstacle: "the doorway of a hut is filled, frame to frame, with a solid plug of thick black ice",
   intent: "melt away the ice that fills the doorway",
   source: "the kettle",
   nature: "a kettle set on for a guest who never arrived",
@@ -27,23 +28,15 @@ You are a sympathist: name what a thing truly is, and it answers. Speak one spel
 
 As <an image of what is true>, so <what you command>.`;
 
-/** How the ice answers a cast of power 0..4: a grade and what happens. */
-function answer(effect: number): [string, string] {
-  if (effect <= 0) return ["no effect", "The words fall on the ice and lie there. The kettle stays cold."];
-  if (effect < 1) return ["trace", "A crack runs through the ice in the kettle, and a bead of water forms on the doorway. The way stays shut."];
-  if (effect < 2) return ["partial success", "The kettle ticks as it warms. Water runs down the ice, and at one side of the doorway it slumps away into a narrow gap. You can squeeze through, wet and scraped."];
-  if (effect < 3) return ["success", "The kettle hisses, steam curling from its spout. The ice slumps from the doorway in whole sheets, and the way inside is clear."];
-  return ["strong success", `The kettle begins to sing, full and shrill, the way a kettle sings when the guest is at the gate. Steam rolls over the doorway and the black ice runs away down the path in a hundred bright streams.
-
-Inside, a chair faces the door. On the table, a letter in a careful hand: "Come whenever you can. I will keep the kettle on."`];
-}
+// Fixed epilogue once the way is open (success or better).
+const INSIDE = `Inside, a chair faces the door. On the table, a letter in a careful hand: "Come whenever you can. I will keep the kettle on."`;
 
 const BACKFIRE_NAMES = ["none", "bad", "catastrophic", "really catastrophic"];
 
 // Mechanical on purpose while we debug: each part labelled.
 export function outcome(cast: Cast): string {
   return [
-    `EFFECT: ${answer(cast.effect)[0]} (power ${cast.effect.toFixed(2)} of 4)\n${answer(cast.effect)[1]}`,
+    `EFFECT: ${cast.grade} (power ${cast.effect.toFixed(2)} of 4)\n${cast.effectText}${cast.effect >= 2 ? `\n\n${INSIDE}` : ""}`,
     `SIDE EFFECT (from the part you missed: ${cast.missed})\n${cast.sideEffect}`,
     `BACKFIRE: ${BACKFIRE_NAMES[Math.min(cast.backfire, 3)]}`,
     `SCORES: nature ${cast.nature.toFixed(2)} · craft ${cast.craft.toFixed(2)} · aim ${cast.aim.toFixed(2)}`,

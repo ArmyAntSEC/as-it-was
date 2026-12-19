@@ -16,6 +16,8 @@ const EMB = "qwen3-embedding-8b";
 const LLM = "qwen3-235b-a22b-instruct-2507";
 
 export type Scene = {
+  /** what stands in the way, in plain words (for the narrator) */
+  obstacle: string;
   /** what would resolve the obstacle, as one plain command; the spell's command is compared to it */
   intent: string;
   source: string;
@@ -32,6 +34,10 @@ export type Cast = {
   command: string;
   missed: string;
   backfire: number;
+  /** the grade of the main effect, from power */
+  grade: string;
+  /** what the command did, narrated */
+  effectText: string;
   sideEffect: string;
 };
 
@@ -155,6 +161,35 @@ async function aimScore(intent: string, command: string): Promise<number> {
   return Math.round(Math.min(1, Math.max(0, x)) * 100) / 100;
 }
 
+// ---------- main effect: the command, at its grade ----------
+// The source lends power through its true nature; it is never the tool.
+// The command acts directly on the obstacle, as worded.
+const GRADES: [number, string, string][] = [
+  [0, "no effect", "nothing happens at all"],
+  [1, "trace", "only a faint, visible sign of the command; the obstacle is not overcome"],
+  [2, "partial success", "the command partly happens: the obstacle can be overcome, but only barely and at some cost"],
+  [3, "success", "the command happens fully: the obstacle is overcome"],
+  [Infinity, "strong success", "the command happens fully and forcefully, beyond what was asked"],
+];
+export const grade = (effect: number) => GRADES.find(([max], i) => (i === 0 ? effect <= 0 : effect < max))!;
+
+async function narrateEffect(scene: Scene, command: string, effect: number): Promise<string> {
+  const [, , meaning] = grade(effect);
+  if (effect <= 0) return "Nothing happens.";
+  const prompt = `In a fantasy game, a wizard faces this obstacle: ${scene.obstacle}
+The wizard speaks a magical command: "${command}"
+Result: ${meaning}.
+
+Write one or two sentences describing exactly that, happening directly to what the command names.
+Rules:
+- The magic itself does it. Do not use any object as a tool or as a source of heat or force.
+- Do not mention ${scene.source}.
+- Follow the command's own verb: if it says melt, it melts; if it says shatter, it shatters.
+- Plain, concrete description. No explanation, no "as if".
+Reply with the description only.`;
+  return (await chat(prompt, 0.5, 120)).replace(/^"|"$/g, "");
+}
+
 // ---------- side effect ----------
 const NAMES = ["the thing itself", "what was done with it", "what is still unresolved"];
 const SIZES = [
@@ -196,9 +231,15 @@ export async function cast(scene: Scene, spell: string, p = 0.05): Promise<Cast>
     aimScore(scene.intent, command),
   ]);
   const n = invocation ? nature : 0;
-  const sideEffect = await narrate(scene, scene.parts[missed], level);
+  const effect = Math.round(4 * n * craft * aim * 100) / 100;
+  const [sideEffect, effectText] = await Promise.all([
+    narrate(scene, scene.parts[missed], level),
+    narrateEffect(scene, command, effect),
+  ]);
   return {
-    effect: Math.round(4 * n * craft * aim * 100) / 100,
+    effect,
+    grade: grade(effect)[1],
+    effectText,
     nature: Math.round(n * 100) / 100,
     craft: Math.round(craft * 100) / 100,
     aim,
