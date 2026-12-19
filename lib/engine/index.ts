@@ -38,13 +38,14 @@ function answer(effect: number): string {
 Inside, a chair faces the door. On the table, a letter in a careful hand: "Come whenever you can. I will keep the kettle on."`;
 }
 
-const BACKFIRES = ["", "The magic bites back.", "The magic bites back, hard.", "The magic tears loose."];
+const BACKFIRE_NAMES = ["none", "bad", "catastrophic", "really catastrophic"];
 
+// Mechanical on purpose while we debug: each part labelled.
 export function outcome(cast: Cast): string {
   return [
-    answer(cast.effect),
-    ...(cast.backfire ? [BACKFIRES[Math.min(cast.backfire, 3)]] : []),
-    cast.sideEffect,
-    `[power ${cast.effect.toFixed(2)} of 4 · nature ${cast.nature.toFixed(2)} · craft ${cast.craft.toFixed(2)} · aim ${cast.aim.toFixed(2)}]`,
+    `EFFECT (power ${cast.effect.toFixed(2)} of 4)\n${answer(cast.effect)}`,
+    `SIDE EFFECT (from the part you missed: ${cast.missed})\n${cast.sideEffect}`,
+    `BACKFIRE: ${BACKFIRE_NAMES[Math.min(cast.backfire, 3)]}`,
+    `SCORES: nature ${cast.nature.toFixed(2)} · craft ${cast.craft.toFixed(2)} · aim ${cast.aim.toFixed(2)}`,
   ].join("\n\n");
 }
