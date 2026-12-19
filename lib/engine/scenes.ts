@@ -1,6 +1,7 @@
 // Demo scenes. Each: one source with a hidden true nature (three parts), a
 // core-only intent, and scene text of lived-in traces, never planted signs.
 import type { Scene } from "@/lib/magic";
+import GRID from "./grid-scenes.json";
 
 export type DemoScene = Scene & {
   id: string;
@@ -97,5 +98,8 @@ Behind the counter a goblin clerk in spectacles guards an inkpad worn into a hol
 Your permit lies on the counter between you. He has not looked at it.`,
   },
 ];
+
+/** Generated test scenes: 8 genres x 5 obstacle types, written by an LLM to the same rules. */
+SCENES.push(...(GRID as DemoScene[]));
 
 export const sceneById = (id: string) => SCENES.find((s) => s.id === id) ?? SCENES[0];

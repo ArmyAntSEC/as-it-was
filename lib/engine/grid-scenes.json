@@ -1,0 +1,562 @@
+[
+ {
+  "id": "tale-locked-a-child-s-wooden-mallet",
+  "obstacle": "The mill's great wheel is locked by a rusted iron pin.",
+  "intent": "turn the mill wheel",
+  "source": "a child's wooden mallet",
+  "nature": "a tool meant to shape wood, swung in fear and never returned to the shed",
+  "parts": [
+   "a tool meant to shape wood",
+   "swung in fear",
+   "never returned to the shed"
+  ],
+  "visible": "The mallet lies in the thatch near the eaves, its handle warped by rain. Wood shavings cling to its edge, brittle and grey. A half-carved bowl rests on the workbench, the knife left beside it, blade down in the grain.",
+  "text": "The mallet lies in the thatch near the eaves, its handle warped by rain. Wood shavings cling to its edge, brittle and grey. A half-carved bowl rests on the workbench, the knife left beside it, blade down in the grain.\n\nThe mill's great wheel is locked by a rusted iron pin."
+ },
+ {
+  "id": "tale-person-a-broken-crook",
+  "obstacle": "The old shepherd refuses to let the flock pass through his land.",
+  "intent": "persuade the shepherd to open the gate",
+  "source": "a broken crook",
+  "nature": "a staff that drove sheep from a dying hand and was never returned to the earth",
+  "parts": [
+   "a staff that drove sheep",
+   "from a dying hand",
+   "and was never returned to the earth"
+  ],
+  "visible": "The crook leans against the byre wall, its curve worn smooth on one side. A tuft of greying wool clings to its splintered tip. Nearby, a shallow mound lies beneath the hawthorn, unmarked and bare of stone.",
+  "text": "The crook leans against the byre wall, its curve worn smooth on one side. A tuft of greying wool clings to its splintered tip. Nearby, a shallow mound lies beneath the hawthorn, unmarked and bare of stone.\n\nThe old shepherd refuses to let the flock pass through his land."
+ },
+ {
+  "id": "tale-force-a-half-buried-sled",
+  "obstacle": "A blizzard seals the mountain pass at nightfall.",
+  "intent": "still the storm",
+  "source": "a half-buried sled",
+  "nature": "a child's flight down the slope with a stolen loaf and never given back",
+  "parts": [
+   "a child's flight down the slope",
+   "with a stolen loaf",
+   "and never given back"
+  ],
+  "visible": "The old sled lies nose-down in a drift, one runner cracked. A scrap of burlap, stiff with ice, snags on its frame. Behind it, shallow grooves fade into the snowfield, leading from the tree line to the edge of the cliff.",
+  "text": "The old sled lies nose-down in a drift, one runner cracked. A scrap of burlap, stiff with ice, snags on its frame. Behind it, shallow grooves fade into the snowfield, leading from the tree line to the edge of the cliff.\n\nA blizzard seals the mountain pass at nightfall."
+ },
+ {
+  "id": "tale-hostile-a-child-s-lost-mitten",
+  "obstacle": "A thorned briar-wolf blocks the path, its limbs tangled with old bones.",
+  "intent": "unravel the thorns",
+  "source": "a child's lost mitten",
+  "nature": "a hand's warmth forgotten in the snow and never mourned",
+  "parts": [
+   "a hand's warmth",
+   "forgotten in the snow",
+   "and never mourned"
+  ],
+  "visible": "One small wool mitten lies half-buried in the ditch, fingers splayed as if still grasping. Frost laces the brambles, and a crow's feather twines through the thorns. Near the tree line, a broken sled rests beneath a hawthorn, its runners crusted with ice.",
+  "text": "One small wool mitten lies half-buried in the ditch, fingers splayed as if still grasping. Frost laces the brambles, and a crow's feather twines through the thorns. Near the tree line, a broken sled rests beneath a hawthorn, its runners crusted with ice.\n\nA thorned briar-wolf blocks the path, its limbs tangled with old bones."
+ },
+ {
+  "id": "tale-curse-a-wool-carder-s-brush",
+  "obstacle": "The shepherd girl cannot speak of what she saw on the high pasture.",
+  "intent": "make her speak the hidden thing",
+  "source": "a wool carder's brush",
+  "nature": "wicked knots pulled from lamb's fleece and buried to stop the ewes from crying",
+  "parts": [
+   "wicked knots pulled from lamb's fleece",
+   "buried to stop the ewes from crying",
+   "and never unraveled by patient hand"
+  ],
+  "visible": "The brush lies by the hearth, its bristles matted with old wool. A child's handprint stains the windowsill above a half-carded pile of gray fleece. Outside, the wind hums through the eaves like a sheep lowing in the dark.",
+  "text": "The brush lies by the hearth, its bristles matted with old wool. A child's handprint stains the windowsill above a half-carded pile of gray fleece. Outside, the wind hums through the eaves like a sheep lowing in the dark.\n\nThe shepherd girl cannot speak of what she saw on the high pasture."
+ },
+ {
+  "id": "fiction-locked-a-repair-drone-in-a-service-alcov",
+  "obstacle": "The airlock door is fused shut by a corrupted control circuit.",
+  "intent": "bypass the circuit",
+  "source": "a repair drone in a service alcove",
+  "nature": "a tool that fixed the same fault ten times and was never replaced",
+  "parts": [
+   "a tool that fixed",
+   "the same fault ten times",
+   "and was never replaced"
+  ],
+  "visible": "The drone rests tilted in its cradle, one manipulator arm blackened by arc burn. A service log on its chest screen shows ten identical repair timestamps, the last one dated three weeks ago. A spare power cell sits uninstalled in a nearby bin, its wrapper still sealed. Wires snake from the drone's bay into the wall, spliced crudely with conductive tape.",
+  "text": "The drone rests tilted in its cradle, one manipulator arm blackened by arc burn. A service log on its chest screen shows ten identical repair timestamps, the last one dated three weeks ago. A spare power cell sits uninstalled in a nearby bin, its wrapper still sealed. Wires snake from the drone's bay into the wall, spliced crudely with conductive tape.\n\nThe airlock door is fused shut by a corrupted control circuit."
+ },
+ {
+  "id": "fiction-person-a-broken-e-tag",
+  "obstacle": "The astrogator refuses to recalibrate the nav-computer for the new course.",
+  "intent": "make the astrogator submit the new course",
+  "source": "a broken e-tag",
+  "nature": "a name erased in punishment and never spoken again",
+  "parts": [
+   "a name erased in punishment",
+   "and never spoken again",
+   "in the record or in the dark"
+  ],
+  "visible": "The e-tag lies half-buried in a drawer of spare fuses, its screen cracked and dim. A corner of its plastic housing is peeled back, exposing frayed wires. Nearby, a maintenance log shows a single entry crossed out in ink so heavy it tore the paper.",
+  "text": "The e-tag lies half-buried in a drawer of spare fuses, its screen cracked and dim. A corner of its plastic housing is peeled back, exposing frayed wires. Nearby, a maintenance log shows a single entry crossed out in ink so heavy it tore the paper.\n\nThe astrogator refuses to recalibrate the nav-computer for the new course."
+ },
+ {
+  "id": "fiction-force-a-cracked-survey-drone",
+  "obstacle": "A supercell storm blocks the canyon pass with lightning and flash floods.",
+  "intent": "open the path",
+  "source": "a cracked survey drone",
+  "nature": "a map drawn in haste and never delivered to waiting hands",
+  "parts": [
+   "a map drawn in haste",
+   "and never delivered",
+   "to waiting hands"
+  ],
+  "visible": "The drone lies on its side in the gravel, solar array shattered, one tread missing. A data cable dangles, its connector clean and unplugged. Scratches on its hull match the canyon walls upstream. A blinking light pulses on its belly—low power, signal queued.",
+  "text": "The drone lies on its side in the gravel, solar array shattered, one tread missing. A data cable dangles, its connector clean and unplugged. Scratches on its hull match the canyon walls upstream. A blinking light pulses on its belly—low power, signal queued.\n\nA supercell storm blocks the canyon pass with lightning and flash floods."
+ },
+ {
+  "id": "fiction-hostile-a-calibration-drone",
+  "obstacle": "A silicon-based predator stalks the geodesic dome, its chitinous body refracting the lab lights.",
+  "intent": "blind the creature",
+  "source": "a calibration drone",
+  "nature": "a machine that learned to mimic voices and never stopped",
+  "parts": [
+   "a machine",
+   "that learned to mimic voices",
+   "and never stopped"
+  ],
+  "visible": "The drone rests upside-down on a service bench, its mic array pried open with a screwdriver. A spool of filament tape lies half-unwound beside it, coated in dust. Faint audio loops hum from its speaker: a voice saying 'recording,' then static, then the same voice again.",
+  "text": "The drone rests upside-down on a service bench, its mic array pried open with a screwdriver. A spool of filament tape lies half-unwound beside it, coated in dust. Faint audio loops hum from its speaker: a voice saying 'recording,' then static, then the same voice again.\n\nA silicon-based predator stalks the geodesic dome, its chitinous body refracting the lab lights."
+ },
+ {
+  "id": "fiction-curse-a-flight-recorder",
+  "obstacle": "The pilot freezes at the controls, haunted by a crash that hasn't happened yet.",
+  "intent": "clear the vision",
+  "source": "a flight recorder",
+  "nature": "a voice that survived the fall and never reached the ground",
+  "parts": [
+   "a voice",
+   "that survived the fall",
+   "and never reached the ground"
+  ],
+  "visible": "The cockpit recorder sits in its cradle, casing cracked but lights still faintly pulsing. A tangle of coaxial cables spills from the rear like exposed roots. Dust coats the panel except for the handprint around the eject button—still sticky with residue from a glove pulled off in haste.",
+  "text": "The cockpit recorder sits in its cradle, casing cracked but lights still faintly pulsing. A tangle of coaxial cables spills from the rear like exposed roots. Dust coats the panel except for the handprint around the eject button—still sticky with residue from a glove pulled off in haste.\n\nThe pilot freezes at the controls, haunted by a crash that hasn't happened yet."
+ },
+ {
+  "id": "noir-locked-a-pocket-watch",
+  "obstacle": "The elevator doors are jammed shut, the mechanism frozen mid-floor.",
+  "intent": "restart the elevator",
+  "source": "a pocket watch",
+  "nature": "a promise to return, wound tight and never opened",
+  "parts": [
+   "a promise to return",
+   "wound tight",
+   "and never opened"
+  ],
+  "visible": "The brass elevator call button is tarnished, its glass cracked. A single glove lies crumpled near the service panel. The watch dangles from a frayed fob chain on a hat stand, its glass face shattered, hands stopped at ten past one. Dust coats the lobby directory, names faded except one: 'Apartment 4B — Vacant'.",
+  "text": "The brass elevator call button is tarnished, its glass cracked. A single glove lies crumpled near the service panel. The watch dangles from a frayed fob chain on a hat stand, its glass face shattered, hands stopped at ten past one. Dust coats the lobby directory, names faded except one: 'Apartment 4B — Vacant'.\n\nThe elevator doors are jammed shut, the mechanism frozen mid-floor."
+ },
+ {
+  "id": "noir-person-a-stopped-pocket-watch",
+  "obstacle": "A grieving widow refuses to hand over the letter her husband left behind.",
+  "intent": "make her release the letter",
+  "source": "a stopped pocket watch",
+  "nature": "a moment missed and carried ever since",
+  "parts": [
+   "a moment missed",
+   "and carried",
+   "ever since"
+  ],
+  "visible": "The watch lies on the mantel, glass cracked, hands frozen at ten past three. A frayed ribbon is tied around its case, knotted tight. Dust gathers in the creases of a widow’s gloves, still laid beside it. Outside, the church bell chimes the hour, late by seventeen minutes.",
+  "text": "The watch lies on the mantel, glass cracked, hands frozen at ten past three. A frayed ribbon is tied around its case, knotted tight. Dust gathers in the creases of a widow’s gloves, still laid beside it. Outside, the church bell chimes the hour, late by seventeen minutes.\n\nA grieving widow refuses to hand over the letter her husband left behind."
+ },
+ {
+  "id": "noir-force-a-broken-violin",
+  "obstacle": "A sudden hailstorm shatters the streets and pins the party in an alley.",
+  "intent": "stop the hail",
+  "source": "a broken violin",
+  "nature": "a melody learned by heart but never played to the end",
+  "parts": [
+   "a melody learned by heart",
+   "but never played",
+   "to the end"
+  ],
+  "visible": "The violin lies in a puddle of oily water, its back split like a rotten crate. One string still hums faintly in the wind, plucked by a loose shard of ice. A concert program, ink blurred by rain, lists a name penciled in at the last minute—then scratched through.",
+  "text": "The violin lies in a puddle of oily water, its back split like a rotten crate. One string still hums faintly in the wind, plucked by a loose shard of ice. A concert program, ink blurred by rain, lists a name penciled in at the last minute—then scratched through.\n\nA sudden hailstorm shatters the streets and pins the party in an alley."
+ },
+ {
+  "id": "noir-hostile-a-child-s-shoe-left-by-a-doorway",
+  "obstacle": "A gaunt figure in a moth-eaten overcoat blocks the alley, eyes hollow, fingers like bone picks.",
+  "intent": "make the figure step aside",
+  "source": "a child's shoe left by a doorway",
+  "nature": "a first step taken in joy and never finished",
+  "parts": [
+   "a first step taken in joy",
+   "and never finished",
+   "abandoned on the threshold of a life"
+  ],
+  "visible": "The shoe lies on its side near a sagging stoop, one lace snapped, the leather cracked from rain and sun. A patch of oil stains the step above, where a lamp once dripped. The doorframe bears a series of small notches, the last one uneven, as if marked in haste.",
+  "text": "The shoe lies on its side near a sagging stoop, one lace snapped, the leather cracked from rain and sun. A patch of oil stains the step above, where a lamp once dripped. The doorframe bears a series of small notches, the last one uneven, as if marked in haste.\n\nA gaunt figure in a moth-eaten overcoat blocks the alley, eyes hollow, fingers like bone picks."
+ },
+ {
+  "id": "noir-curse-a-broken-marquee-letter",
+  "obstacle": "The detective cannot bring himself to enter the abandoned theater where his partner was killed.",
+  "intent": "step through the door without flinching",
+  "source": "a broken marquee letter",
+  "nature": "a name lit in vain every night and never seen by the one it was meant for",
+  "parts": [
+   "a name lit in vain",
+   "every night and never seen",
+   "by the one it was meant for"
+  ],
+  "visible": "The letter 'L' lies on its side in the alley behind the theater, half-buried in greasy snow. One wire still snakes up to the marquee frame, sparking faintly when the wind tugs it. A few old playbills cling to a lamppost, the headline role circled in red pencil. The glass face of the letter is cracked but the filament inside remains intact, cold and waiting.",
+  "text": "The letter 'L' lies on its side in the alley behind the theater, half-buried in greasy snow. One wire still snakes up to the marquee frame, sparking faintly when the wind tugs it. A few old playbills cling to a lamppost, the headline role circled in red pencil. The glass face of the letter is cracked but the filament inside remains intact, cold and waiting.\n\nThe detective cannot bring himself to enter the abandoned theater where his partner was killed."
+ },
+ {
+  "id": "fantasy-locked-a-rusted-lever",
+  "obstacle": "A portcullis of black iron bars is jammed shut by a warped mechanism.",
+  "intent": "lift the portcullas",
+  "source": "a rusted lever",
+  "nature": "a signal pulled once and never answered",
+  "parts": [
+   "a signal pulled once",
+   "and never answered",
+   "left waiting in silence"
+  ],
+  "visible": "The lever lies half-buried in caked dust, its brass fitting pitted with age. A frayed hemp cord trails from its tip into a crack in the stone wall. Nearby, a slate plaque bears the faded mark 'Signal - Main Gate'.",
+  "text": "The lever lies half-buried in caked dust, its brass fitting pitted with age. A frayed hemp cord trails from its tip into a crack in the stone wall. Nearby, a slate plaque bears the faded mark 'Signal - Main Gate'.\n\nA portcullis of black iron bars is jammed shut by a warped mechanism."
+ },
+ {
+  "id": "fantasy-person-a-cracked-hand-mirror",
+  "obstacle": "A grieving queen refuses to open the city gates to refugees.",
+  "intent": "open the city gates",
+  "source": "a cracked hand-mirror",
+  "nature": "a face last seen in silver before the fever took her",
+  "parts": [
+   "a face",
+   "last seen in silver",
+   "before the fever took her"
+  ],
+  "visible": "The mirror rests on a chipped vanity, its edge blackened as if burned. A child's hair ribbon, faded blue, is tied around its handle. In the tarnished surface, a breath fogs more slowly on one side than the other.",
+  "text": "The mirror rests on a chipped vanity, its edge blackened as if burned. A child's hair ribbon, faded blue, is tied around its handle. In the tarnished surface, a breath fogs more slowly on one side than the other.\n\nA grieving queen refuses to open the city gates to refugees."
+ },
+ {
+  "id": "fantasy-force-a-broken-drum",
+  "obstacle": "A storm-wrack of ice and wind seals the mountain pass.",
+  "intent": "still the storm",
+  "source": "a broken drum",
+  "nature": "a signal beaten in panic and never answered",
+  "parts": [
+   "a signal beaten",
+   "in panic",
+   "and never answered"
+  ],
+  "visible": "The drum lies split beside a blackened firepit, its hide taut despite the cold. Two mallets rest a handspan apart in the frost, as if dropped mid-call. Around it, the stones are scorched in a perfect ring, untouched by snow. A single antler tine juts from the ashes, still wired to the rim.",
+  "text": "The drum lies split beside a blackened firepit, its hide taut despite the cold. Two mallets rest a handspan apart in the frost, as if dropped mid-call. Around it, the stones are scorched in a perfect ring, untouched by snow. A single antler tine juts from the ashes, still wired to the rim.\n\nA storm-wrack of ice and wind seals the mountain pass."
+ },
+ {
+  "id": "fantasy-hostile-a-broken-harp",
+  "obstacle": "A griffin with eyes like cracked amber guards the mountain pass, wings spread to block the path.",
+  "intent": "lower the griffin's wings",
+  "source": "a broken harp",
+  "nature": "music played to soothe a dying king and never finished",
+  "parts": [
+   "music played to soothe a dying king",
+   "and never finished",
+   "the final note left trembling in the strings"
+  ],
+  "visible": "The harp lies on its side in the scree, one leg snapped, its silver strings dull with tarnish. A moth-eaten velvet cushion rests beneath it, flattened as if recently disturbed. Scraps of gilded scrollwork cling to the frame, carved with sleeping swans. A single string hums faintly when the wind shifts.",
+  "text": "The harp lies on its side in the scree, one leg snapped, its silver strings dull with tarnish. A moth-eaten velvet cushion rests beneath it, flattened as if recently disturbed. Scraps of gilded scrollwork cling to the frame, carved with sleeping swans. A single string hums faintly when the wind shifts.\n\nA griffin with eyes like cracked amber guards the mountain pass, wings spread to block the path."
+ },
+ {
+  "id": "fantasy-curse-a-cracked-warhorn",
+  "obstacle": "The knight cannot speak of the battle that shattered his company.",
+  "intent": "break the silence",
+  "source": "a cracked warhorn",
+  "nature": "a call sounded to summon aid that never came",
+  "parts": [
+   "a call sounded",
+   "to summon aid",
+   "that never came"
+  ],
+  "visible": "The warhorn lies in a corner of the armory, its mouth rim chipped and tarnished green. Dust coats its length, undisturbed save for a single smudge near the grip. A frayed leather strap dangles, worn thin from years of hanging unused by the wall.",
+  "text": "The warhorn lies in a corner of the armory, its mouth rim chipped and tarnished green. Dust coats its length, undisturbed save for a single smudge near the grip. A frayed leather strap dangles, worn thin from years of hanging unused by the wall.\n\nThe knight cannot speak of the battle that shattered his company."
+ },
+ {
+  "id": "comedy-locked-a-discarded-puppet",
+  "obstacle": "A heavy iron portcullis has jammed two feet above the ground, its rusted chain snapped and tangled in the winch.",
+  "intent": "lift the portcullus",
+  "source": "a discarded puppet",
+  "nature": "a voice that obeyed every order and never got to speak for itself",
+  "parts": [
+   "a voice that obeyed",
+   "every order",
+   "and never got to speak for itself"
+  ],
+  "visible": "One limp arm of the puppet dangles from a gutter spout, its painted smile cracked at the corner. A single boot sits abandoned near the drain, missing its mate. Straw pokes from a seam like overworked thoughts. The strings trail into a puddle, tugging slightly in the breeze.",
+  "text": "One limp arm of the puppet dangles from a gutter spout, its painted smile cracked at the corner. A single boot sits abandoned near the drain, missing its mate. Straw pokes from a seam like overworked thoughts. The strings trail into a puddle, tugging slightly in the breeze.\n\nA heavy iron portcullis has jammed two feet above the ground, its rusted chain snapped and tangled in the winch."
+ },
+ {
+  "id": "comedy-person-a-broken-umbrella",
+  "obstacle": "A constable blocks the party from entering the festival grounds without proper invitations.",
+  "intent": "make the constable wave them through",
+  "source": "a broken umbrella",
+  "nature": "a shelter that failed one downpour and was never mended",
+  "parts": [
+   "a shelter that failed",
+   "one downpour",
+   "and was never mended"
+  ],
+  "visible": "The umbrella leans in a corner with its ribs splayed like a dropped spider. A thin trickle of rainwater dribbles from its torn canopy into a chipped bowl. A single glove lies nearby, damp at the fingertips.",
+  "text": "The umbrella leans in a corner with its ribs splayed like a dropped spider. A thin trickle of rainwater dribbles from its torn canopy into a chipped bowl. A single glove lies nearby, damp at the fingertips.\n\nA constable blocks the party from entering the festival grounds without proper invitations."
+ },
+ {
+  "id": "comedy-force-a-discarded-teacup",
+  "obstacle": "A sudden hailstorm freezes everything in place, including the wizard's hat, which now has ice-encrusted ears pointing sideways.",
+  "intent": "melt the ice",
+  "source": "a discarded teacup",
+  "nature": "tea brewed for two, drunk by none, left to grow cold in silence",
+  "parts": [
+   "tea brewed for two",
+   "drunk by none",
+   "left to grow cold in silence"
+  ],
+  "visible": "A chipped porcelain teacup lies on its side in the grass, a dark ring crusted to its inner wall. A single saucer rests upside down three paces away, half-buried in moss. Nearby, two garden chairs face each other, one tipped over, both with rusted iron frames and frayed wicker seats. A withered tea bag dangles from a thornbush, gently swaying in the wind.",
+  "text": "A chipped porcelain teacup lies on its side in the grass, a dark ring crusted to its inner wall. A single saucer rests upside down three paces away, half-buried in moss. Nearby, two garden chairs face each other, one tipped over, both with rusted iron frames and frayed wicker seats. A withered tea bag dangles from a thornbush, gently swaying in the wind.\n\nA sudden hailstorm freezes everything in place, including the wizard's hat, which now has ice-encrusted ears pointing sideways."
+ },
+ {
+  "id": "comedy-hostile-a-discarded-tin-whistle",
+  "obstacle": "A furious goose blocks the narrow bridge, hissing and flapping wildly.",
+  "intent": "calm the goose",
+  "source": "a discarded tin whistle",
+  "nature": "a tune played to summon help that never came",
+  "parts": [
+   "a tune played to summon help",
+   "that never came",
+   "left whistling in the dark"
+  ],
+  "visible": "The whistle lies half-buried in wet grass near the bridge's edge, tarnished and dented. A single muddy footprint presses into the soil beside it, heel splayed outward. Reeds nearby are bent as if something heavy ducked through in a hurry. A scrap of faded blue cloth snags on a thorn, fluttering like a tired flag.",
+  "text": "The whistle lies half-buried in wet grass near the bridge's edge, tarnished and dented. A single muddy footprint presses into the soil beside it, heel splayed outward. Reeds nearby are bent as if something heavy ducked through in a hurry. A scrap of faded blue cloth snags on a thorn, fluttering like a tired flag.\n\nA furious goose blocks the narrow bridge, hissing and flapping wildly."
+ },
+ {
+  "id": "comedy-curse-a-cracked-windowpane",
+  "obstacle": "The bard is frozen mid-strum, terrified to play the cursed lute that once caused a tavern brawl.",
+  "intent": "make the fiddler play",
+  "source": "a cracked windowpane",
+  "nature": "glass that watched a wedding never held and stayed cold through the years",
+  "parts": [
+   "glass that watched a wedding never held",
+   "and stayed cold",
+   "through the years"
+  ],
+  "visible": "A warped pane in the tavern window catches the afternoon light at a drunken angle. A half-lettered love song is scratched into the sill beneath it, the rest worn away by rain. Frost feathers the edges even in summer, and someone’s breath fogs it from the inside.",
+  "text": "A warped pane in the tavern window catches the afternoon light at a drunken angle. A half-lettered love song is scratched into the sill beneath it, the rest worn away by rain. Frost feathers the edges even in summer, and someone’s breath fogs it from the inside.\n\nThe bard is frozen mid-strum, terrified to play the cursed lute that once caused a tavern brawl."
+ },
+ {
+  "id": "horror-locked-a-child-s-shoe",
+  "obstacle": "A rusted iron portcullis blocks the cellar stairs, its chain broken and wedged above.",
+  "intent": "lift the portcullus",
+  "source": "a child's shoe",
+  "nature": "a small step taken in trust and never followed by another",
+  "parts": [
+   "a small step taken",
+   "in trust",
+   "and never followed by another"
+  ],
+  "visible": "A single leather shoe, scuffed at the toe, lies near the base of the stairs. Dust thickens in the hollow of its sole. Nearby, a handprint smudges the wall at knee height. The lower stair treads are worn smooth, as if often climbed by small feet.",
+  "text": "A single leather shoe, scuffed at the toe, lies near the base of the stairs. Dust thickens in the hollow of its sole. Nearby, a handprint smudges the wall at knee height. The lower stair treads are worn smooth, as if often climbed by small feet.\n\nA rusted iron portcullis blocks the cellar stairs, its chain broken and wedged above."
+ },
+ {
+  "id": "horror-person-a-rusted-key-in-the-gate",
+  "obstacle": "The groundskeeper refuses to open the gate to the old chapel.",
+  "intent": "make the groundskeeper speak the truth",
+  "source": "a rusted key in the gate",
+  "nature": "a promise sworn in iron and never kept",
+  "parts": [
+   "a promise",
+   "sworn in iron",
+   "and never kept"
+  ],
+  "visible": "The key hangs from a nail driven into the gatepost, its teeth thick with rust. Ivy coils around the iron bars, pulling them inward with slow insistence. A lock lies shattered on the ground, its jaw sprung open like a dead mouth. The chapel door beyond stands slightly ajar, weather-worn and blackened by damp.",
+  "text": "The key hangs from a nail driven into the gatepost, its teeth thick with rust. Ivy coils around the iron bars, pulling them inward with slow insistence. A lock lies shattered on the ground, its jaw sprung open like a dead mouth. The chapel door beyond stands slightly ajar, weather-worn and blackened by damp.\n\nThe groundskeeper refuses to open the gate to the old chapel."
+ },
+ {
+  "id": "horror-force-a-broken-sled",
+  "obstacle": "A blizzard seals the mountain pass with unrelenting snow.",
+  "intent": "still the storm",
+  "source": "a broken sled",
+  "nature": "a child's flight from fever that ended in the pines and was never finished",
+  "parts": [
+   "a child's flight from fever",
+   "that ended in the pines",
+   "and was never finished"
+  ],
+  "visible": "The sled lies splintered beneath a snow-laden pine, one runner sheared clean. A woolen scarf, gray with ice, is knotted to the front slat. A small mitten, empty, rests in the debris like an offering.",
+  "text": "The sled lies splintered beneath a snow-laden pine, one runner sheared clean. A woolen scarf, gray with ice, is knotted to the front slat. A small mitten, empty, rests in the debris like an offering.\n\nA blizzard seals the mountain pass with unrelenting snow."
+ },
+ {
+  "id": "horror-hostile-a-stopped-clock",
+  "obstacle": "A wraith clings to the staircase, whispering names that freeze the air.",
+  "intent": "break the silence",
+  "source": "a stopped clock",
+  "nature": "time stolen to finish a letter never delivered",
+  "parts": [
+   "time stolen",
+   "to finish a letter",
+   "never delivered"
+  ],
+  "visible": "The clock’s brass hands are fused at ten past midnight. A drawer hangs open, crammed with yellowed pages and a dried-up pen. Near the threshold, a puddle of ink spreads from a shattered inkwell, blackening the floorboards like a stain of old grief.",
+  "text": "The clock’s brass hands are fused at ten past midnight. A drawer hangs open, crammed with yellowed pages and a dried-up pen. Near the threshold, a puddle of ink spreads from a shattered inkwell, blackening the floorboards like a stain of old grief.\n\nA wraith clings to the staircase, whispering names that freeze the air."
+ },
+ {
+  "id": "horror-curse-a-stopped-clock",
+  "obstacle": "The widow cannot bring herself to open her husband's last letter.",
+  "intent": "deliver the unopened letter",
+  "source": "a stopped clock",
+  "nature": "a moment wound tight and never released",
+  "parts": [
+   "a moment wound tight",
+   "and never",
+   "released"
+  ],
+  "visible": "The clock stands against the wall, hands frozen at ten past three. A brass key protrudes from its side, untouched for years. Dust coats the glass face, and a dead fly lies on its back in the cradle of the pendulum. The widow’s fingers brush the envelope daily but never break the seal.",
+  "text": "The clock stands against the wall, hands frozen at ten past three. A brass key protrudes from its side, untouched for years. Dust coats the glass face, and a dead fly lies on its back in the cradle of the pendulum. The widow’s fingers brush the envelope daily but never break the seal.\n\nThe widow cannot bring herself to open her husband's last letter."
+ },
+ {
+  "id": "western-locked-a-child-s-boot",
+  "obstacle": "The iron gate is chained and padlocked, the mechanism rusted solid.",
+  "intent": "break the chain",
+  "source": "a child's boot",
+  "nature": "a step taken toward a home that burned while the owner was away",
+  "parts": [
+   "a step taken toward a home",
+   "that burned while the owner was away",
+   "and never rebuilt"
+  ],
+  "visible": "A single small leather boot lies half-buried in the cinders near the corral. The toe is scuffed from dragging, the laces long rotted. Beside it, a tin cup fused to a buckle by old heat.",
+  "text": "A single small leather boot lies half-buried in the cinders near the corral. The toe is scuffed from dragging, the laces long rotted. Beside it, a tin cup fused to a buckle by old heat.\n\nThe iron gate is chained and padlocked, the mechanism rusted solid."
+ },
+ {
+  "id": "western-person-a-rusted-plowshare",
+  "obstacle": "A grizzled homesteader blocks the path, refusing to let anyone near his land.",
+  "intent": "make the homesteader stand aside",
+  "source": "a rusted plowshare",
+  "nature": "iron that broke first soil and never turned free",
+  "parts": [
+   "iron that broke first soil",
+   "and never turned free",
+   ""
+  ],
+  "visible": "The plowshare lies half-buried at the edge of a field, its blade fused to a chunk of clay. A single leather strap rots beside it, still looped as if held by a hand. Beyond, the field is cracked and bare, the same as the day it was first turned.",
+  "text": "The plowshare lies half-buried at the edge of a field, its blade fused to a chunk of clay. A single leather strap rots beside it, still looped as if held by a hand. Beyond, the field is cracked and bare, the same as the day it was first turned.\n\nA grizzled homesteader blocks the path, refusing to let anyone near his land."
+ },
+ {
+  "id": "western-force-a-child-s-leather-boot",
+  "obstacle": "A dust storm rages, blotting out the sun and scouring the land.",
+  "intent": "still the wind",
+  "source": "a child's leather boot",
+  "nature": "a step taken toward home and never completed",
+  "parts": [
+   "a step taken toward home",
+   "and never completed",
+   ""
+  ],
+  "visible": "The boot lies half-buried near a split rail fence, the leather cracked from years under open sky. One lace is broken, the other knotted tight. A few dragging footprints lead away toward the tree line, lost in the scrub and dust.",
+  "text": "The boot lies half-buried near a split rail fence, the leather cracked from years under open sky. One lace is broken, the other knotted tight. A few dragging footprints lead away toward the tree line, lost in the scrub and dust.\n\nA dust storm rages, blotting out the sun and scouring the land."
+ },
+ {
+  "id": "western-hostile-a-child-s-moccasin",
+  "obstacle": "A dust-stirring wendigo stalks the edge of the homestead, eyes like cinders, breath frosting the air.",
+  "intent": "bind the wendigo with its forgotten name",
+  "source": "a child's moccasin",
+  "nature": "a footprint that never left the path and grew cold in the snow",
+  "parts": [
+   "a footprint",
+   "that never left the path",
+   "and grew cold in the snow"
+  ],
+  "visible": "The moccasin lies half-buried near the root cellar, one leather thong still knotted tight. A set of small prints lead from the door to the cottonwoods, then stop. Near the well, a scarf hangs on a splintered post, stiff with ice. The wind hums through the chink in the cabin wall where the boy once crawled out.",
+  "text": "The moccasin lies half-buried near the root cellar, one leather thong still knotted tight. A set of small prints lead from the door to the cottonwoods, then stop. Near the well, a scarf hangs on a splintered post, stiff with ice. The wind hums through the chink in the cabin wall where the boy once crawled out.\n\nA dust-stirring wendigo stalks the edge of the homestead, eyes like cinders, breath frosting the air."
+ },
+ {
+  "id": "western-curse-a-mule-s-collar",
+  "obstacle": "The prospector freezes in the tunnel, gripped by the certainty that the walls are closing in.",
+  "intent": "ease the weight of the earth",
+  "source": "a mule's collar",
+  "nature": "a burden carried until the beast fell and was left where it lay",
+  "parts": [
+   "a burden carried",
+   "until the beast fell",
+   "and was left where it lay"
+  ],
+  "visible": "The collar hangs from a rusted peg beside a collapsed mine shaft. Straw still clings to its inner rim, stiff with old sweat. A frayed rope dangles from one side, trailing into a pile of rubble. Nearby, a pickaxe lies half-buried, its handle splintered near the head.",
+  "text": "The collar hangs from a rusted peg beside a collapsed mine shaft. Straw still clings to its inner rim, stiff with old sweat. A frayed rope dangles from one side, trailing into a pile of rubble. Nearby, a pickaxe lies half-buried, its handle splintered near the head.\n\nThe prospector freezes in the tunnel, gripped by the certainty that the walls are closing in."
+ },
+ {
+  "id": "cyberpunk-locked-a-discarded-neural-jack",
+  "obstacle": "a mag-locked security gate fused shut by a power surge",
+  "intent": "restart the gate's power sequence",
+  "source": "a discarded neural jack",
+  "nature": "a mind linked in trust and cut free with no warning",
+  "parts": [
+   "a mind linked in trust",
+   "and cut free",
+   "with no warning"
+  ],
+  "visible": "Flickering glyphs crawl across the gate's control panel, frozen mid-diagnostic. A frayed data cable lies coiled in a oily puddle, tip glistening with conductive gel. Graffiti pulses faintly beneath peeling synth-leather on a nearby bench, words cycling too fast to read.",
+  "text": "Flickering glyphs crawl across the gate's control panel, frozen mid-diagnostic. A frayed data cable lies coiled in a oily puddle, tip glistening with conductive gel. Graffiti pulses faintly beneath peeling synth-leather on a nearby bench, words cycling too fast to read.\n\na mag-locked security gate fused shut by a power surge"
+ },
+ {
+  "id": "cyberpunk-person-a-flickering-hologram-shrine",
+  "obstacle": "A jaded data-journalist refuses to publish the truth about the neon cult.",
+  "intent": "make the journalist speak",
+  "source": "a flickering hologram shrine",
+  "nature": "a prayer sent daily with no reply ever returned",
+  "parts": [
+   "a prayer",
+   "sent daily",
+   "with no reply ever returned"
+  ],
+  "visible": "The shrine hovers above a cracked sidewalk grate, its colors stuttering between pink and static. A small offering tray holds a dried synth-flower and a data chip wrapped in copper wire. The projection resets every ten seconds, bowing low before glitching out again.",
+  "text": "The shrine hovers above a cracked sidewalk grate, its colors stuttering between pink and static. A small offering tray holds a dried synth-flower and a data chip wrapped in copper wire. The projection resets every ten seconds, bowing low before glitching out again.\n\nA jaded data-journalist refuses to publish the truth about the neon cult."
+ },
+ {
+  "id": "cyberpunk-force-a-rusted-rain-diverter-on-a-roof",
+  "obstacle": "A neon acid storm rages, melting synth-skin and shorting circuits.",
+  "intent": "divert the storm",
+  "source": "a rusted rain diverter on a rooftop vent",
+  "nature": "a channel meant to carry sorrow away but used to dump waste instead",
+  "parts": [
+   "a channel meant to carry sorrow away",
+   "but used to dump waste instead",
+   "and never cleaned or forgiven"
+  ],
+  "visible": "The diverter's bent fins drip oily residue onto a corroded drain grate. Flickering holograph ads sputter above a flooded alley where blackened water swirls with iridescent foam. A cracked data-slate lies half-submerged, screen still flashing a half-deleted eviction notice. Above, the storm gutters choke on plastic shards and a child's burned-out toy drone.",
+  "text": "The diverter's bent fins drip oily residue onto a corroded drain grate. Flickering holograph ads sputter above a flooded alley where blackened water swirls with iridescent foam. A cracked data-slate lies half-submerged, screen still flashing a half-deleted eviction notice. Above, the storm gutters choke on plastic shards and a child's burned-out toy drone.\n\nA neon acid storm rages, melting synth-skin and shorting circuits."
+ },
+ {
+  "id": "cyberpunk-hostile-a-cracked-neon-sign",
+  "obstacle": "A neural-static wraith pulses in the data-junction, feeding on stolen memories.",
+  "intent": "erase the wraith's form",
+  "source": "a cracked neon sign",
+  "nature": "a promise burned bright to lure workers and never paid",
+  "parts": [
+   "a promise burned bright",
+   "to lure workers",
+   "and never paid"
+  ],
+  "visible": "Flickering glyphs from the sign cast jagged glows on the wet permacrete. One character sputters in a loop, cycling through red and dead black. Behind the casing, wires hang stripped and unconnected. A faded logo for 'NovaShift Labor Solutions' peels at the edge.",
+  "text": "Flickering glyphs from the sign cast jagged glows on the wet permacrete. One character sputters in a loop, cycling through red and dead black. Behind the casing, wires hang stripped and unconnected. A faded logo for 'NovaShift Labor Solutions' peels at the edge.\n\nA neural-static wraith pulses in the data-junction, feeding on stolen memories."
+ },
+ {
+  "id": "cyberpunk-curse-a-cracked-data-mirror",
+  "obstacle": "The hacker freezes whenever they see their reflection, haunted by a past betrayal.",
+  "intent": "break the mirror's hold",
+  "source": "a cracked data mirror",
+  "nature": "a reflection sold to silence the one who looked first",
+  "parts": [
+   "a reflection sold",
+   "to silence the one",
+   "who looked first"
+  ],
+  "visible": "Neon glare from the alley pulses across the mirror’s fractured surface, splitting the hacker’s face into jagged pieces. Cables snake from its frame to a dead server stack, one still glowing faintly red. A receipt is wedged in the bezel, smudged but legible: 'Payment in full for neural blindspot, Level 3.'",
+  "text": "Neon glare from the alley pulses across the mirror’s fractured surface, splitting the hacker’s face into jagged pieces. Cables snake from its frame to a dead server stack, one still glowing faintly red. A receipt is wedged in the bezel, smudged but legible: 'Payment in full for neural blindspot, Level 3.'\n\nThe hacker freezes whenever they see their reflection, haunted by a past betrayal."
+ }
+]
