@@ -6,7 +6,7 @@
 //           natures, for the "As" part. Ranked above half the pool = 0, top = 1.
 //   craft:  the whole spell placed on a ladder of example spells by pairwise
 //           LLM comparison (asked in both orders; disagreement = tie).
-//   aim:    how closely the plain command matches the GM intent (0..1).
+//   aim:    does the plain command ask for the GM's intent (1 / 0.5 / 0).
 // Side effect: the part of the true nature the spell matched worst, narrated.
 // Backfire:    chance p, catastrophic p^2, really catastrophic p^3, ...
 import POOL from "./nature-pool.json";
@@ -148,17 +148,27 @@ async function craftScore(spell: string): Promise<number> {
 }
 
 // ---------- aim: the plain command against the GM's intent ----------
-// Only the "so" part is judged, never the poetry. Embedding similarity to one
-// plain sentence of what would resolve the obstacle, mapped smoothly:
-// AIM_LOW or less = 0, AIM_HIGH or more = 1. (An LLM judge was tried and was
-// inconsistent: it argued about literal wording.)
-const AIM_LOW = 0.7, AIM_HIGH = 0.85;
+// Only the "so" part is judged, never the image. Embedding similarity settles
+// the clear cases; close calls go to an LLM, asked a paraphrase question (does
+// this command ask for that outcome?), not a physics question, which it argued about.
+//   similarity >= AIM_SURE: 1   |   <= AIM_NONE: 0   |   between: yes 1, partly 0.5, no 0
+// "Partly" catches both near misses and commands too oblique to read: the
+// tension between clarity and poetry.
+const AIM_SURE = 0.85, AIM_NONE = 0.5;
+const AIM = (intent: string, command: string) => `Two commands given to magic in a game.
+Intended outcome: "${intent}"
+Spoken command: "${command}"
+The spoken command may be poetic or address things by other names. Read it for what it asks to happen.
+Does it ask for the intended outcome? Reply with one word: yes, partly, or no.`;
 
 async function aimScore(intent: string, command: string): Promise<number> {
   if (!command) return 0;
   const [a, b] = await embed([intent, command]);
-  const x = (dot(a, b) - AIM_LOW) / (AIM_HIGH - AIM_LOW);
-  return Math.round(Math.min(1, Math.max(0, x)) * 100) / 100;
+  const sim = dot(a, b);
+  if (sim >= AIM_SURE) return 1;
+  if (sim <= AIM_NONE) return 0;
+  const x = (await chat(AIM(intent, command), 0, 4)).toLowerCase();
+  return x.startsWith("yes") ? 1 : x.startsWith("partly") ? 0.5 : 0;
 }
 
 // ---------- main effect: the command, at its grade ----------
