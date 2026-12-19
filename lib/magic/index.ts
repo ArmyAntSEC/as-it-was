@@ -104,13 +104,14 @@ async function natureAndMissed(invocation: string, scene: Scene) {
 // ---------- craft: ladder placement ----------
 // Low to high. No kettles, guests or hearths, so the ladder never hints at a scene.
 // Rungs 0-4 all score craft 0: word lists, plain statements, grand or pretty
-// phrases ending in a vague command.
+// phrases ending in a vague command. Rung 4 is a word list with a precise command,
+// so lists cannot climb past the mediocre line on their command alone.
 const LADDER = [
   "As fear, terror, dread, panic, so open",
   "As it is, so let it be",
   "As almighty forces rule all things, so grant my wish",
-  "As I am tired, so let me sleep",
   "As the moon shines on the silver sea of dreams, so let it be done",
+  "As iron, fire, oath and stone, so break this chain",
   "As the sun lies warm on the garden wall, so warm this cold room",
   "As an old dog turns three times before it lies down, so turn, stiff lock, and lie open",
   "As rust eats the lock the way regret eats a promise, so eat, rust, and let this lock fall",
@@ -159,6 +160,7 @@ const AIM = (intent: string, command: string) => `Two commands given to magic in
 Intended outcome: "${intent}"
 Spoken command: "${command}"
 The spoken command may be poetic or address things by other names. Read it for what it asks to happen.
+Judge only the outcome asked for. It does not matter who carries it out or whether a person is named.
 Does it ask for the intended outcome? Reply with one word: yes, partly, or no.`;
 
 async function aimScore(intent: string, command: string): Promise<number> {
