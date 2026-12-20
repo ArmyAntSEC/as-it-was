@@ -8,12 +8,12 @@ export async function POST(req: Request) {
   const spell = String(body.spell ?? "").trim();
   const scene = sceneById(String(body.scene ?? ""));
   if (!isSpell(spell)) {
-    return Response.json({ output: `A spell must take the old form: "As <image>, so <command>."` });
+    return Response.json({ error: `A spell must take the old form: "As <image>, so <command>."` });
   }
   try {
-    return Response.json({ output: outcome(scene, await cast(scene, spell, BACKFIRE_P)) });
+    return Response.json({ outcome: outcome(scene, await cast(scene, spell, BACKFIRE_P)) });
   } catch (e) {
     console.error(e);
-    return Response.json({ output: "The words leave your lips, but the world does not answer. (The magic service is unreachable; try again.)" });
+    return Response.json({ error: "The words leave your lips, but the world does not answer. (The magic service is unreachable; try again.)" });
   }
 }
