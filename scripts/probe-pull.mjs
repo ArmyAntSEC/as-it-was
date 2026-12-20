@@ -1,3 +1,4 @@
+// Run with: NODE_USE_ENV_PROXY=1 node scripts/probe-pull.mjs (the proxy supplies the key)
 // Probe: "<thing>'s <quality>" against a goal, using raw embedding similarity.
 // has = sim(thing, quality)  fit = sim(quality, goal)  also sim(whole phrase, goal)
 // Each is also shown as a z-score against a pool of neutral qualities, since raw cosines are compressed.
