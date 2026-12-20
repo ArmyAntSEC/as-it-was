@@ -71,7 +71,7 @@ Your suit lights fall on the airlock beside you. It is sealed, and its panel is 
     task: "He won't say who he saw, and you need the name.",
     text: `A diner at three in the morning. Rain on the glass, a cook asleep on his stool.
 
-In the corner booth a thin man sits over a coffee gone cold. When he reaches for the sugar his coat falls open: pinned inside it, an old police badge, its shine rubbed off by a thumb. The number on it is from before the department changed them.
+In the corner booth a thin man sits over a coffee gone cold. When he reaches for the sugar his coat falls open: pinned inside it, an old police badge, its shine rubbed off by a thumb. The number on it is from before the department changed them. By his saucer lies a matchbook from a club the department raided twice; inside the cover, a tab long since marked "paid in full" in someone else's hand.
 
 He saw who did it. He will not look at you.`,
   },

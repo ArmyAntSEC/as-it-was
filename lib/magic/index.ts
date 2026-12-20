@@ -24,6 +24,8 @@ export type Scene = {
   nature: string;
   parts: [string, string, string];
   visible: string;
+  /** the task line the player is shown; aim is judged against it */
+  task?: string;
 };
 export type Cast = {
   effect: number;
@@ -152,7 +154,7 @@ async function craftScore(spell: string): Promise<number> {
   return Math.max(0, (pos - floor) / (1 - floor));
 }
 
-// ---------- aim: the plain command against the GM's intent ----------
+// ---------- aim: the plain command against the task the player sees ----------
 // Only the "so" part is judged, never the image. Embedding similarity settles
 // the clear cases; close calls go to an LLM, asked a paraphrase question (does
 // this command ask for that outcome?), not a physics question, which it argued about.
@@ -160,20 +162,22 @@ async function craftScore(spell: string): Promise<number> {
 // "Partly" catches both near misses and commands too oblique to read: the
 // tension between clarity and poetry.
 const AIM_SURE = 0.85, AIM_NONE = 0.5;
-const AIM = (intent: string, command: string) => `Two commands given to magic in a game.
-Intended outcome: "${intent}"
+const AIM = (task: string, command: string) => `A player speaks a command to magic in a game.
+The player's situation: "${task}"
 Spoken command: "${command}"
 The spoken command may be poetic or address things by other names. Read it for what it asks to happen.
 Judge only the outcome asked for. It does not matter who carries it out or whether a person is named.
-Does it ask for the intended outcome? Reply with one word: yes, partly, or no.`;
+If that outcome happened, would it resolve the situation? Reply with one word: yes, partly, or no.`;
 
-async function aimScore(intent: string, command: string): Promise<number> {
+// The intent is a short command derived from the task line the player sees;
+// the LLM check reads the task line itself, so the player is judged on what they were shown.
+async function aimScore(intent: string, task: string, command: string): Promise<number> {
   if (!command) return 0;
   const [a, b] = await embed([intent, command]);
   const sim = dot(a, b);
   if (sim >= AIM_SURE) return 1;
   if (sim <= AIM_NONE) return 0;
-  const x = (await chat(AIM(intent, command), 0, 4)).toLowerCase();
+  const x = (await chat(AIM(task || intent, command), 0, 4)).toLowerCase();
   return x.startsWith("yes") ? 1 : x.startsWith("partly") ? 0.5 : 0;
 }
 
@@ -247,7 +251,7 @@ export async function cast(scene: Scene, spell: string, p = 0.05): Promise<Cast>
   const [{ nature, missed }, craft, aim] = await Promise.all([
     natureAndMissed(invocation || spell, scene),
     craftScore(spell),
-    aimScore(scene.intent, command),
+    aimScore(scene.intent, scene.task ?? "", command),
   ]);
   const n = invocation ? nature : 0;
   const effect = Math.round(4 * n * craft * aim * 100) / 100;
