@@ -71,7 +71,7 @@ async function embed(texts: string[]): Promise<number[][]> {
     });
 }
 
-async function chat(prompt: string, temperature = 0, maxTokens = 5): Promise<string> {
+export async function chat(prompt: string, temperature = 0, maxTokens = 5): Promise<string> {
   const j = await post("chat/completions", {
     model: LLM, temperature, max_tokens: maxTokens,
     messages: [{ role: "user", content: prompt }],

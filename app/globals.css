@@ -76,3 +76,5 @@ a {
 .chat form button { width: 40px; height: 40px; flex: none; border-radius: 50%; border: none; background: var(--accent); color: #fff;
                     font-size: 1.2rem; cursor: pointer; }
 .chat form button:disabled { opacity: 0.35; cursor: default; }
+.chat header nav { display: flex; gap: 0.4rem; }
+.chat header button:disabled { opacity: 0.5; }
