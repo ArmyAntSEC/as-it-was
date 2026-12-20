@@ -22,13 +22,24 @@ export type Outcome = {
   details: string;
 };
 
+// One line naming the weakest of the three factors, shown when the spell falls short of success.
+function hint(cast: Cast): string {
+  const f = [
+    [cast.nature, "The image did not catch what this thing truly is."],
+    [cast.craft, "You saw it, but said it plainly. Speak it as an image."],
+    [cast.aim, "The magic could not tell what you asked of it."],
+  ] as const;
+  return [...f].sort((a, b) => a[0] - b[0])[0][1];
+}
+
 export function outcome(scene: DemoScene, cast: Cast): Outcome {
   const failed = cast.effect <= 0;
   return {
     grade: cast.grade,
     power: cast.effect,
     effect: (failed ? "Your words go out into the world, and nothing answers." : cast.effectText)
-      + (cast.effect >= 2 && scene.after ? `\n\n${scene.after}` : ""),
+      + (cast.effect >= 2 && scene.after ? `\n\n${scene.after}` : "")
+      + (cast.effect < 2 ? `\n\n${hint(cast)}` : ""),
     sideEffect: cast.sideEffect,
     backfire: cast.backfire ? BACKFIRE_NAMES[Math.min(cast.backfire, 3)] : null,
     details: `power ${cast.effect.toFixed(2)} of 4 · nature ${cast.nature.toFixed(2)} · craft ${cast.craft.toFixed(2)} · aim ${cast.aim.toFixed(2)} · missed: ${cast.missed}`,

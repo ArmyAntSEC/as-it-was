@@ -120,7 +120,9 @@ const LADDER = [
   "As an old dog turns three times before it lies down, so turn, stiff lock, and lie open",
   "As rust eats the lock the way regret eats a promise, so eat, rust, and let this lock fall",
 ];
-const MEDIOCRE = 5; // the bottom rungs all count as craft 0
+const MEDIOCRE = 5; // craft rises from here to the top rung
+const PLAIN = 4;    // a plain, true statement: matching or beating it earns a little craft
+const PLAIN_CRAFT = 0.25;
 const COMPARE = (a: string, b: string) => `Two short magic spells from a game, each in the form "As <image>, so <command>".
 Which shows more craft? Judge the whole spell:
 - Most of all, the image: concrete imagery and real metaphor, seeing one thing as another.
@@ -151,7 +153,8 @@ async function craftScore(spell: string): Promise<number> {
   }
   pos ??= lo / LADDER.length;
   const floor = (MEDIOCRE - 0.5) / LADDER.length;
-  return Math.max(0, (pos - floor) / (1 - floor));
+  if (pos <= PLAIN / LADDER.length) return 0; // lists, grand phrases, vague words
+  return Math.max(PLAIN_CRAFT, (pos - floor) / (1 - floor));
 }
 
 // ---------- aim: the plain command against the task the player sees ----------
